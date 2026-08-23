@@ -183,6 +183,8 @@ function foodContainerText(containersPerDay: number) {
 
         <button @click="reset()">Reset</button>
 
+        <hr />
+
         <h1>Tube Feeding Plan</h1>
 
         <div class="left-text">
@@ -225,9 +227,9 @@ function foodContainerText(containersPerDay: number) {
                 a fresh bowl of food instead of tube feeding.
             </p>
             <br />
-            </div>
+        </div>
 
-            <h2>Preparing the food</h2>
+        <h2>Preparing the food</h2>
         <div class="left-text">
             <p>
                 Prepare two syringes of tap water to flush the tube with before and after feeding. If your pet has been
@@ -255,9 +257,9 @@ function foodContainerText(containersPerDay: number) {
                 <strong>DO NOT MICROWAVE</strong>, as this can create pockets of hot liquid that may scald your pet.
             </p>
             <br />
-            </div>
+        </div>
 
-            <h2>Administering the food</h2>
+        <h2>Administering the food</h2>
         <div class="left-text">
             <ol>
                 <li>
