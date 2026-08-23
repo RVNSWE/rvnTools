@@ -2,8 +2,8 @@
   --text: #6b6375;
   --text-h: #08060d;
   --bg: #fff;
+  --bg-s: #006868;
   --border: #e5e4e7;
-  --code-bg: #f4f3ec;
   --accent: #aa3bff;
   --accent-bg: rgba(170, 59, 255, 0.1);
   --accent-border: rgba(170, 59, 255, 0.5);
@@ -32,14 +32,15 @@
 
 @media (prefers-color-scheme: dark) {
   :root {
-    --text: #629098;
+    --text: #dadada;
     --text-h: #f3f4f6;
-    --bg: #022432;
+    --bg: #141414;
+    --bg-s: #252e2e;
+    --bg-s-border: #006464;
     --border: #1e3e47;
-    --code-bg: #1f2028;
-    --accent: #c084fc;
+    --accent: #84fcca;
     --accent-bg: rgba(192, 132, 252, 0.15);
-    --accent-border: rgba(192, 132, 252, 0.5);
+    --accent-border: rgba(132, 252, 172, 0.5);
     --social-bg: rgba(47, 48, 58, 0.5);
     --shadow:
       rgba(0, 0, 0, 0.4) 0 10px 15px -3px, rgba(0, 0, 0, 0.25) 0 4px 6px -2px;
@@ -57,8 +58,7 @@ body {
 }
 
 main {
-  flex: 1;
-  flex-direction: row;
+  margin: 2.5em;
 }
 
 h1,
@@ -66,12 +66,12 @@ h2 {
   font-family: var(--heading);
   font-weight: 500;
   color: var(--text-h);
+  padding-top: 1em;
 }
 
 h1 {
-  font-size: 56px;
-  letter-spacing: -1.68px;
-  margin: 32px 0;
+  font-size: 42px;
+  margin: 32px;
 
   @media (max-width: 1024px) {
     font-size: 36px;
@@ -82,139 +82,110 @@ h1 {
 h2 {
   font-size: 24px;
   line-height: 118%;
-  letter-spacing: -0.24px;
   margin: 0 0 8px;
 
   @media (max-width: 1024px) {
-    font-size: 20px;
+    font-size: 24px;
   }
 }
 
+nav,
+label,
 p {
+  font-size: 20px;
+}
+
+nav {
+  position: fixed;
+  top: 0;
+  width: 100%;
+  margin: auto;
+  padding: 0.8em;
+  box-sizing: border-box;
+  border-bottom: 1px solid var(--border);
+  background-color: var(--bg);
+}
+
+label {
+  margin-right: 16px;
+}
+
+a {
+  text-decoration: none;
+  color: var(--text);
+}
+
+a :hover {
+  background-color: var(--bg-s);
+}
+
+ul {
+  list-style-type: none;
   margin: 0;
+  padding: 0;
 }
 
 section {
   box-sizing: border-box;
   border-radius: 25px;
+  border: 8px solid var(--bg-s-border);
   height: 15em;
   width: 18rem;
   margin: 0.5rem;
   padding: 16px;
   font-size: 20px;
-  background-color: #054658;
   text-align: center;
 }
 
+footer {
+  position: relative;
+  bottom: 0;
+  width: 100%;
+}
+
+.nav-link {
+  display: block;
+  overflow: hidden;
+  float: left;
+  margin: 0 0.5em 0;
+}
+
+.left-text {
+  text-align: left;
+}
+
+.tool-container {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-content: center;
+  align-items: center;
+  gap: 8px;
+}
+
+.flex-item {
+  box-sizing: border-box;
+  padding: 16px;
+}
+
+.centred-container {
+  display: flex;
+  flex-flow: row wrap;
+  justify-content: center;
+  align-content: center;
+  align-items: center;
+  margin-top: 4rem;
+  margin-bottom: 2rem;
+}
+
 #app {
-  width: 1126px;
   max-width: 100%;
   margin: 0 auto;
   text-align: center;
-  border-inline: 1px solid var(--border);
   min-height: 100svh;
   display: flex;
   flex-direction: column;
   box-sizing: border-box;
-}
-
-#center {
-  display: flex;
-  flex-direction: column;
-  gap: 25px;
-  place-content: center;
-  place-items: center;
-  flex-grow: 1;
-
-  @media (max-width: 1024px) {
-    padding: 32px 20px 24px;
-    gap: 18px;
-  }
-}
-
-#next-steps {
-  display: flex;
-  border-top: 1px solid var(--border);
-  text-align: left;
-
-  &>div {
-    flex: 1 1 0;
-    padding: 32px;
-
-    @media (max-width: 1024px) {
-      padding: 24px 20px;
-    }
-  }
-
-  .icon {
-    margin-bottom: 16px;
-    width: 22px;
-    height: 22px;
-  }
-
-  @media (max-width: 1024px) {
-    flex-direction: column;
-    text-align: center;
-  }
-}
-
-#docs {
-  border-right: 1px solid var(--border);
-
-  @media (max-width: 1024px) {
-    border-right: none;
-    border-bottom: 1px solid var(--border);
-  }
-}
-
-#next-steps ul {
-  list-style: none;
-  padding: 0;
-  display: flex;
-  gap: 8px;
-  margin: 32px 0 0;
-
-  .logo {
-    height: 18px;
-  }
-
-  a {
-    color: var(--text-h);
-    font-size: 16px;
-    border-radius: 6px;
-    background: var(--social-bg);
-    display: flex;
-    padding: 6px 12px;
-    align-items: center;
-    gap: 8px;
-    text-decoration: none;
-    transition: box-shadow 0.3s;
-
-    &:hover {
-      box-shadow: var(--shadow);
-    }
-
-    .button-icon {
-      height: 18px;
-      width: 18px;
-    }
-  }
-
-  @media (max-width: 1024px) {
-    margin-top: 20px;
-    flex-wrap: wrap;
-    justify-content: center;
-
-    li {
-      flex: 1 1 calc(50% - 8px);
-    }
-
-    a {
-      width: 100%;
-      justify-content: center;
-      box-sizing: border-box;
-    }
-  }
 }
 
 #spacer {
@@ -226,25 +197,14 @@ section {
   }
 }
 
-.ticks {
-  position: relative;
-  width: 100%;
+/* Remove spinner buttons from number input in Chrome, Safari, Edge, Opera */
+input::-webkit-outer-spin-button,
+input::-webkit-inner-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}
 
-  &::before,
-  &::after {
-    content: '';
-    position: absolute;
-    top: -4.5px;
-    border: 5px solid transparent;
-  }
-
-  &::before {
-    left: 0;
-    border-left-color: var(--border);
-  }
-
-  &::after {
-    right: 0;
-    border-right-color: var(--border);
-  }
+/* Remove spinner buttons from number input in Firefox */
+input[type=number] {
+  -moz-appearance: textfield;
 }

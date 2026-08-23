@@ -27,11 +27,19 @@ const currentView = computed(() => {
 
 <template>
     <nav>
-        <a href="#/">Home</a> |
-        <a href="#/tube-feeding">TubeFeeding</a> |
-        <a href="#/weight-clinics">WeightClinics</a> |
-        <a href="#/fluids">Fluids</a> |
-        <a href="#/non-existent-path">Broken Link</a>
+        <ul>
+            <li class="nav-link"><a href="#/">Home</a></li>
+            <li class="nav-link"><a href="#/tube-feeding">TubeFeeding</a></li>
+            <li class="nav-link"><a href="#/weight-clinics">WeightClinics</a></li>
+            <li class="nav-link"><a href="#/fluids">Fluids</a></li>
+        </ul>
     </nav>
-    <component :is="currentView" />
+
+    <main>
+        <component :is="currentView" />
+    </main>
+
+    <footer>
+        <p>&copy; RVNTools 2026</p>
+    </footer>
 </template>
