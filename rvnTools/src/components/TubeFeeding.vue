@@ -73,9 +73,9 @@ function foodContainerText(containersPerDay: number) {
     <title>Tube Feeding Calculator</title>
 
     <div v-if="!calculated">
-        <h2>Generate Tube Feeding Plan</h2>
+        <h1>Generate Tube Feeding Plan</h1>
 
-        <h3>Patient Information</h3>
+        <h2>Patient Information</h2>
         <form>
             <label for="species">Select species:</label>
             <select id="species" v-model="mealPlan.species.value">
@@ -87,7 +87,7 @@ function foodContainerText(containersPerDay: number) {
             <label for="bodyWeight">Enter body weight (kg):</label>
             <input type="number" min="0.1" max="100" id="bodyWeight" v-model="mealPlan.bodyWeight.value" />
 
-            <h3>Diet Information</h3>
+            <h2>Diet Information</h2>
 
             <p>
                 If using a liquid diet, enter the kcal/ml and the volume in ml per container instead.
@@ -105,7 +105,7 @@ function foodContainerText(containersPerDay: number) {
             <label for="waterPercentage">Enter diet water percentage:</label>
             <input type="number" min="1" max="99" id="waterPercentage" v-model="mealPlan.waterPercentage.value" />
 
-            <h3>Feeding information</h3>
+            <h2>Feeding information</h2>
 
             <p>
                 Choose "diluted" if you want to dilute the food with water before drawing it up, or "separate" if you
@@ -128,7 +128,7 @@ function foodContainerText(containersPerDay: number) {
     </div>
 
     <div v-else>
-        <h2>Patient and Diet Information</h2>
+        <h1>Patient and Diet Information</h1>
 
         <div>
             <p>
@@ -157,7 +157,7 @@ function foodContainerText(containersPerDay: number) {
 
         <button @click="reset()">Reset</button>
 
-        <h2>Tube Feeding Plan</h2>
+        <h1>Tube Feeding Plan</h1>
 
         <div>
             <ul v-for="meal in calculatedVolumes">
@@ -202,7 +202,7 @@ function foodContainerText(containersPerDay: number) {
         </p>
         <br />
 
-        <h4>Preparing the food</h4>
+        <h2>Preparing the food</h2>
         <p>
             Prepare two syringes of tap water to flush the tube with before and after feeding. If your pet has been
             offered food and eaten some but not all of it, draw the rest of it up into a syringe (or around the same
@@ -226,7 +226,7 @@ function foodContainerText(containersPerDay: number) {
         </p>
         <br />
 
-        <h4>Administering the food</h4>
+        <h2>Administering the food</h2>
         <ol>
             <li>
                 <p>Pinch the feeding tube to prevent food from leaking out or air from being sucked in when you remove

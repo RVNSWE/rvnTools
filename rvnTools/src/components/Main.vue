@@ -26,10 +26,12 @@ const currentView = computed(() => {
 </script>
 
 <template>
-  <a href="#/">Home</a> |
-  <a href="#/tube-feeding">TubeFeeding</a> |
-  <a href="#/weight-clinics">WeightClinics</a> |
-  <a href="#/fluids">Fluids</a> |
-  <a href="#/non-existent-path">Broken Link</a>
-  <component :is="currentView" />
+    <nav>
+        <a href="#/">Home</a> |
+        <a href="#/tube-feeding">TubeFeeding</a> |
+        <a href="#/weight-clinics">WeightClinics</a> |
+        <a href="#/fluids">Fluids</a> |
+        <a href="#/non-existent-path">Broken Link</a>
+    </nav>
+    <component :is="currentView" />
 </template>
