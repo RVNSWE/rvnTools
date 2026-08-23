@@ -29,6 +29,6 @@
     </div>
 
     <footer>
-        <p></p>
+        <p>&copy; RVNTools 2026</p>
     </footer>
 </template>
