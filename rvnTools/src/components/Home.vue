@@ -9,19 +9,19 @@
 
     <div class="centred-container">
         <a href="#/tube-feeding">
-            <section>
-            <h3>Tube Feeding</h3>
-            <p>Generates a nutrition and fluid plan, complete with feeding schedule and basic information handout.</p>
+            <section class="centred-container">
+                <h3>Tube Feeding</h3>
+                <p>Generates a nutrition and fluid plan, complete with feeding schedule and basic information handout.</p>
             </section>
         </a>
         <a href="#/weight-clinics">
-            <section>
+            <section class="centred-container">
                 <h3>Weight Clinics</h3>
                 <p>Estimates the ideal body weight, the next target weight, and % weight loss per week since the last appointment.</p>
             </section>
         </a>
         <a href="#/fluids">
-            <section>
+            <section class="centred-container">
                 <h3>Fluid Ins and Outs</h3>
                 <p>Gives an overview of fluid intake vs output, taking into account metabolic needs and hydration status.</p>
             </section>

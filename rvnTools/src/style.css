@@ -12,7 +12,7 @@
     rgba(0, 0, 0, 0.1) 0 10px 15px -3px, rgba(0, 0, 0, 0.05) 0 4px 6px -2px;
 
   --sans: system-ui, 'Segoe UI', Roboto, sans-serif;
-  --heading: system-ui, 'Segoe UI', Roboto, sans-serif;
+  --heading: Calibri, Verdana, Geneva, Tahoma, sans-serif;
   --mono: ui-monospace, Consolas, monospace;
 
   font: 18px/145% var(--sans);
@@ -31,7 +31,7 @@
 
 @media (prefers-color-scheme: dark) {
   :root {
-    --text: #dadada;
+    --text: #c7c7c7;
     --text-h: #f3f4f6;
     --bg: #141414;
     --bg-s: #252e2e;
@@ -58,21 +58,22 @@ body {
 }
 
 main {
-  margin: 2.5em;
   position: relative;
+  line-height: normal;
 }
 
 h1,
-h2 {
+h2,
+h3 {
   font-family: var(--heading);
   font-weight: 500;
   color: var(--text-h);
-  padding-top: 1em;
 }
 
 h1 {
   font-size: 42px;
   margin: 32px;
+  padding-top: 1em;
 
   @media (max-width: 1024px) {
     font-size: 36px;
@@ -81,28 +82,20 @@ h1 {
 }
 
 h2 {
-  font-size: 24px;
-  line-height: 118%;
-  margin: 0 0 8px;
+  font-size: 32px;
+  margin: 1em 0 0.5em;
 
   @media (max-width: 1024px) {
-    font-size: 24px;
+    font-size: 28px;
   }
 }
 
 nav,
 label,
-p {
+p,
+ul,
+ol {
   font-size: 20px;
-}
-
-nav {
-  position: fixed;
-  top: 0;
-  width: 100%;
-  box-sizing: border-box;
-  border-bottom: 1px solid var(--bg-s-border);
-  background-color: var(--bg);
 }
 
 label {
@@ -124,6 +117,13 @@ ul {
   padding: 0;
 }
 
+@media screen and (max-width: 600px) {
+  ol {
+    margin: 0;
+    padding: 0;
+  }
+}
+
 section {
   box-sizing: border-box;
   border-radius: 25px;
@@ -138,6 +138,7 @@ section {
 
 hr {
   color: var(--bg-s-border);
+  margin-top: 2em;
 }
 
 footer {
@@ -146,38 +147,94 @@ footer {
   width: 100%;
 }
 
+nav {
+  box-sizing: border-box;
+  top: 0;
+  width: 100%;
+  border-bottom: 1px solid var(--bg-s-border);
+  background-color: var(--bg);
+  overflow: hidden;
+}
+
+nav a {
+  margin-left: 0.5em;
+  margin-right: 0.5em;
+  text-align: center;
+}
+
+nav a:hover,
+.dropdown:hover .dropdownbtn {
+  background-color: var(--bg-s);
+}
+
 nav ul {
   display: flex;
   flex-direction: row;
   justify-content: center;
-  align-content: center;
-  align-items: center;
   padding: 0;
   margin: 0;
-  text-align: center;
-  list-style-type: none;
 }
 
 nav li {
   height: 50px;
   width: 150px;
-  margin-left: 0.5em;
-  margin-right: 0.5em;
-  justify-content: center;
   align-content: center;
-  align-items: center;
+  background-color: var(--bg);
 }
 
-nav li:hover {
-  background-color: var(--bg-s);
+.dropdown {
+  float: left;
+  overflow: hidden;
 }
 
-nav li:active {
+.dropdown .dropdownbtn {
+  border: none;
+  outline: none;
+  height: 50px;
+  width: 150px;
+  font-size: 20px;
+  color: var(--text);
+  background-color: inherit;
+  font-family: inherit;
+  margin: 0;
+}
+
+.dropdown-items {
+  display: none;
+  position: absolute;
+  z-index: 1;
+  height: 50px;
+  width: 150px;
+  background-color: var(--bg);
+}
+
+.dropdown-items a {
+  display: block;
+  align-content: center;
+  margin: 0;
+  padding: 0;
+}
+
+.dropdown:hover .dropdown-items {
+  display: block;
   background-color: var(--bg-a);
 }
 
-.left-text {
+.text-container {
+  box-sizing: border-box;
+  border-radius: 25px;
+  border: 4px solid var(--bg-s-border);
+  display: flex;
+  background-color: var(--bg-a);
+  flex-direction: column;
+  justify-content: center;
+  justify-self: center;
+  justify-items: center;
+  align-content: center;
   text-align: left;
+  margin: auto;
+  padding: 2em;
+  max-width: 100em;
 }
 
 .tool-container {
@@ -196,11 +253,11 @@ nav li:active {
 
 .centred-container {
   display: flex;
-  flex-flow: row wrap;
+  flex-flow: wrap;
   justify-content: center;
   align-content: center;
   align-items: center;
-  margin-top: 4rem;
+  margin-top: 2rem;
   margin-bottom: 2rem;
 }
 
