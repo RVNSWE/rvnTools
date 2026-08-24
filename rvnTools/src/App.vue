@@ -29,20 +29,18 @@ const currentView = computed(() => {
 
 <template>
     <nav aria-labelledby="primary-navigation">
-        <ul>
-            <a href="#/"><li><img id="nav-img" src="./assets/50.png" alt="RVNTools logo" width="50" height="35" /></li></a>
+            <a href="#/"><img id="nav-img" src="./assets/50.png" alt="RVNTools logo" width="50" height="35" /></a>
             <div class="dropdown">
                 <button class="dropdownbtn">Tools
                     <i class="fa fa-caret-down"></i>
                 </button>
                 <div class="dropdown-items">
-                    <a href="#/tube-feeding"><li>Tube Feeding</li></a>
-                    <a href="#/weight-clinics"><li>Weight Clinics</li></a>
-                    <a href="#/fluids"><li>Fluids</li></a>
+                    <a href="#/tube-feeding">Tube Feeding</a>
+                    <a href="#/weight-clinics">Weight Clinics</a>
+                    <a href="#/fluids">Fluids</a>
                 </div>
             </div>
-            <a href="#/about"><li>About</li></a>
-        </ul>
+            <a href="#/about">About</a>
     </nav>
 
     <main>

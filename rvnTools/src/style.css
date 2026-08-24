@@ -1,15 +1,17 @@
 :root {
-  --text: #6b6375;
-  --text-h: #08060d;
-  --bg: #fff;
-  --bg-s: #006868;
-  --border: #e5e4e7;
-  --accent: #aa3bff;
-  --accent-bg: rgba(170, 59, 255, 0.1);
-  --accent-border: rgba(170, 59, 255, 0.5);
-  --social-bg: rgba(244, 243, 236, 0.5);
+  --text: #c7c7c7;
+  --text-h: #f3f4f6;
+  --bg: #141414;
+  --bg-s: #252e2e;
+  --bg-a: #304e4d;
+  --bg-s-border: #007a7a;
+  --border: #1e3e47;
+  --accent: #84fcca;
+  --accent-bg: rgba(192, 132, 252, 0.15);
+  --accent-border: rgba(132, 252, 172, 0.5);
+  --social-bg: rgba(47, 48, 58, 0.5);
   --shadow:
-    rgba(0, 0, 0, 0.1) 0 10px 15px -3px, rgba(0, 0, 0, 0.05) 0 4px 6px -2px;
+    rgba(0, 0, 0, 0.4) 0 10px 15px -3px, rgba(0, 0, 0, 0.25) 0 4px 6px -2px;
 
   --sans: system-ui, 'Segoe UI', Roboto, sans-serif;
   --heading: Calibri, Verdana, Geneva, Tahoma, sans-serif;
@@ -90,6 +92,16 @@ h2 {
   }
 }
 
+
+h3 {
+  font-size: 24px;
+  margin: 1em 0 0.5em;
+
+  @media (max-width: 1024px) {
+    font-size: 20px;
+  }
+}
+
 nav,
 label,
 p,
@@ -134,6 +146,11 @@ section {
   padding: 16px;
   font-size: 20px;
   text-align: center;
+
+@media screen and (max-width: 290px) {
+  width: auto;
+  height: auto;
+}
 }
 
 hr {
@@ -154,32 +171,37 @@ nav {
   border-bottom: 1px solid var(--bg-s-border);
   background-color: var(--bg);
   overflow: hidden;
+  display: flex;
+  flex-direction: row;
+  justify-content: center;
+  padding: 0;
+  margin: 0;
+
+@media screen and (max-width: 230px) {
+  flex-direction: column;
+  width: min-content;
+  border-right: 1px solid var(--bg-s-border);
+}
 }
 
 nav a {
   margin-left: 0.5em;
   margin-right: 0.5em;
   text-align: center;
+  height: 50px;
+  width: 150px;
+  align-content: center;
+  background-color: var(--bg);
+
+@media screen and (max-width: 500px) {
+  max-width: 75px;
+  margin: 0;
+}
 }
 
 nav a:hover,
 .dropdown:hover .dropdownbtn {
   background-color: var(--bg-s);
-}
-
-nav ul {
-  display: flex;
-  flex-direction: row;
-  justify-content: center;
-  padding: 0;
-  margin: 0;
-}
-
-nav li {
-  height: 50px;
-  width: 150px;
-  align-content: center;
-  background-color: var(--bg);
 }
 
 .dropdown {
@@ -197,15 +219,20 @@ nav li {
   background-color: inherit;
   font-family: inherit;
   margin: 0;
+
+@media screen and (max-width: 500px) {
+  max-width: 75px;
+  margin: 0;
+}
 }
 
 .dropdown-items {
   display: none;
   position: absolute;
   z-index: 1;
-  height: 50px;
-  width: 150px;
-  background-color: var(--bg);
+  border: var(--bg-s-border);
+  border-style: solid;
+  border-width: 1px;
 }
 
 .dropdown-items a {
@@ -217,7 +244,6 @@ nav li {
 
 .dropdown:hover .dropdown-items {
   display: block;
-  background-color: var(--bg-a);
 }
 
 .text-container {
@@ -262,8 +288,10 @@ nav li {
 }
 
 #nav-img {
-  height: 100%;
+  height: auto;
   width: auto;
+  display: flex;
+  margin: auto;
 }
 
 #app {
