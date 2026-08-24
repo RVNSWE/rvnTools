@@ -16,7 +16,6 @@
   --mono: ui-monospace, Consolas, monospace;
 
   font: 18px/145% var(--sans);
-  letter-spacing: 0.18px;
   color-scheme: light dark;
   color: var(--text);
   background: var(--bg);
@@ -60,6 +59,7 @@ body {
 
 main {
   margin: 2.5em;
+  position: relative;
 }
 
 h1,
@@ -146,19 +146,33 @@ footer {
   width: 100%;
 }
 
-.nav-link {
-  display: inline-block;
-  box-sizing: border-box;
-  padding: 1em;
-  margin: 0 1em 0;
+nav ul {
+  display: flex;
+  flex-direction: row;
+  justify-content: center;
+  align-content: center;
+  align-items: center;
+  padding: 0;
+  margin: 0;
   text-align: center;
+  list-style-type: none;
 }
 
-.nav-link:hover {
+nav li {
+  height: 50px;
+  width: 150px;
+  margin-left: 0.5em;
+  margin-right: 0.5em;
+  justify-content: center;
+  align-content: center;
+  align-items: center;
+}
+
+nav li:hover {
   background-color: var(--bg-s);
 }
 
-.nav-link:active {
+nav li:active {
   background-color: var(--bg-a);
 }
 
@@ -188,6 +202,11 @@ footer {
   align-items: center;
   margin-top: 4rem;
   margin-bottom: 2rem;
+}
+
+#nav-img {
+  height: 100%;
+  width: auto;
 }
 
 #app {

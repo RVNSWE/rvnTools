@@ -5,12 +5,14 @@ import TubeFeeding from './components/TubeFeeding.vue'
 import NotFound from './components/NotFound.vue'
 import WeightClinics from './components/WeightClinics.vue'
 import Fluids from './components/Fluids.vue'
+import About from './components/About.vue'
 
 const routes = {
     '/': Home,
     '/tube-feeding': TubeFeeding,
     '/weight-clinics': WeightClinics,
-    '/fluids': Fluids
+    '/fluids': Fluids,
+    '/about': About
 }
 
 const currentPath = ref(window.location.hash)
@@ -26,11 +28,14 @@ const currentView = computed(() => {
 </script>
 
 <template>
-    <nav class="active">
-        <a class="nav-link" href="#/">Home</a>
-        <a class="nav-link" href="#/tube-feeding">TubeFeeding</a>
-        <a class="nav-link" href="#/weight-clinics">WeightClinics</a>
-        <a class="nav-link" href="#/fluids">Fluids</a>
+    <nav>
+        <ul>
+            <li><a href="#/"><img id="nav-img" src="./assets/50.png" alt="RVNTools logo" width="50" height="35" /></a></li>
+            <li><a href="#/tube-feeding">TubeFeeding</a></li>
+            <li><a href="#/weight-clinics">WeightClinics</a></li>
+            <li><a href="#/fluids">Fluids</a></li>
+            <li><a href="#/about">About</a></li>
+        </ul>
     </nav>
 
     <main>
