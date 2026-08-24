@@ -5,6 +5,7 @@
   --bg-s: #252e2e;
   --bg-a: #304e4d;
   --bg-s-border: #007a7a;
+  --button-h: #00b395;
   --border: #1e3e47;
   --accent: #84fcca;
   --accent-bg: rgba(192, 132, 252, 0.15);
@@ -16,6 +17,9 @@
   --sans: system-ui, 'Segoe UI', Roboto, sans-serif;
   --heading: Calibri, Verdana, Geneva, Tahoma, sans-serif;
   --mono: ui-monospace, Consolas, monospace;
+
+  --norm-img: url('./assets/50.png');
+  --inv-img: url('./assets/50-inv.png');
 
   font: 18px/145% var(--sans);
   color-scheme: light dark;
@@ -36,9 +40,10 @@
     --text: #c7c7c7;
     --text-h: #f3f4f6;
     --bg: #141414;
-    --bg-s: #252e2e;
+    --bg-s: #007a7a;
     --bg-a: #304e4d;
     --bg-s-border: #007a7a;
+    --button-h: #00b395;
     --border: #1e3e47;
     --accent: #84fcca;
     --accent-bg: rgba(192, 132, 252, 0.15);
@@ -147,10 +152,10 @@ section {
   font-size: 20px;
   text-align: center;
 
-@media screen and (max-width: 290px) {
-  width: auto;
-  height: auto;
-}
+  @media screen and (max-width: 290px) {
+    width: auto;
+    height: auto;
+  }
 }
 
 hr {
@@ -162,6 +167,22 @@ footer {
   position: relative;
   bottom: 0;
   width: 100%;
+}
+
+button {
+  border: none;
+  outline: none;
+  height: 50px;
+  width: 150px;
+  font-size: 20px;
+  color: var(--text-h);
+  background-color: var(--bg-s-border);
+  font-family: inherit;
+  margin: 0;
+}
+
+button:hover {
+  background-color: var(--button-h);
 }
 
 nav {
@@ -177,11 +198,11 @@ nav {
   padding: 0;
   margin: 0;
 
-@media screen and (max-width: 230px) {
-  flex-direction: column;
-  width: min-content;
-  border-right: 1px solid var(--bg-s-border);
-}
+  @media screen and (max-width: 230px) {
+    flex-direction: column;
+    width: min-content;
+    border-right: 1px solid var(--bg-s-border);
+  }
 }
 
 nav a {
@@ -193,10 +214,10 @@ nav a {
   align-content: center;
   background-color: var(--bg);
 
-@media screen and (max-width: 500px) {
-  max-width: 75px;
-  margin: 0;
-}
+  @media screen and (max-width: 500px) {
+    max-width: 75px;
+    margin: 0;
+  }
 }
 
 nav a:hover,
@@ -220,10 +241,10 @@ nav a:hover,
   font-family: inherit;
   margin: 0;
 
-@media screen and (max-width: 500px) {
-  max-width: 75px;
-  margin: 0;
-}
+  @media screen and (max-width: 500px) {
+    max-width: 75px;
+    margin: 0;
+  }
 }
 
 .dropdown-items {
@@ -287,11 +308,16 @@ nav a:hover,
   margin-bottom: 2rem;
 }
 
-#nav-img {
+#logo {
+  content: var(--norm-img);
   height: auto;
   width: auto;
   display: flex;
   margin: auto;
+}
+
+#logo-link:hover img {
+  content: var(--inv-img);
 }
 
 #app {

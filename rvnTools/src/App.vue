@@ -29,7 +29,9 @@ const currentView = computed(() => {
 
 <template>
     <nav aria-labelledby="primary-navigation">
-            <a href="#/"><img id="nav-img" src="./assets/50.png" alt="RVNTools logo" width="50" height="35" /></a>
+            <a id="logo-link" href="#/">
+                <img id="logo" alt="RVNTools logo" width="50" height="35"></img>
+            </a>
             <div class="dropdown">
                 <button class="dropdownbtn">Tools
                     <i class="fa fa-caret-down"></i>
