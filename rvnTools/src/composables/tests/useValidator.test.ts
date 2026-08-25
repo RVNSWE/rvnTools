@@ -33,17 +33,26 @@ test('removes illegal characters from text input, trims whitespace, and checks m
     const stringNumber = "3"
     const symbols = "./*";
     const number = 3;
-    const tooLong = "abcd";
     const symbolsAndLetters = "/a*";
     const symbolsAndNumbers = "/3*";
     const lettersAndNumbers = "3a2";
     const lettersNumbersSymbols = "/3a";
+    const tooLongLetters = "abcd";
+    const tooLongAll = ",,12/..ffd;3";
 
     expect(validator.validateText(midLetters, max)).toBe(true);
     expect(validator.validateText(lowLetters, max)).toBe(true);
     expect(validator.validateText(highLetters, max)).toBe(true);
     expect(validator.validateText(emptyString, max)).toBe(true);
-    //expect(validator.validateText(tooLong, max)).toBe(false);
+    expect(validator.validateText(stringNumber, max)).toBe(true);
+    expect(validator.validateText(symbols, max)).toBe(true);
+    expect(validator.validateText(number, max)).toBe(true);
+    expect(validator.validateText(symbolsAndLetters, max)).toBe(true);
+    expect(validator.validateText(symbolsAndNumbers, max)).toBe(true);
+    expect(validator.validateText(lettersAndNumbers, max)).toBe(true);
+    expect(validator.validateText(lettersNumbersSymbols, max)).toBe(true);
+    expect(validator.validateText(tooLongLetters, max)).toBe(false);
+    expect(validator.validateText(tooLongAll, max)).toBe(false);
 })
 
 test('removes illegal characters from text input, converts to string and trims white space', () => {

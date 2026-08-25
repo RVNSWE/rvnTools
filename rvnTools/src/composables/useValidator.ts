@@ -14,12 +14,7 @@ export function useValidator() {
     // Remove any illegal characters, trim whitespace and check the character limit is met
     function validateText(value: any, maxLength: number) {
         let valid = false;
-        let text = "";
-        const legalCharacters = /^[a-zA-Z0-9 ]+$/gv;
-        text = value.trim().match(legalCharacters);
-        if (text == null) {
-            text = "";
-        }
+        let text = sanitiseText(value);
         if (text !== null && text.length >= 0 && text.length <= maxLength) {
             valid = true;
         }
