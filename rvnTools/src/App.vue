@@ -30,7 +30,7 @@ const currentView = computed(() => {
 <template>
     <nav aria-labelledby="primary-navigation">
             <a id="logo-link" href="#/">
-                <img id="logo" alt="RVNTools logo" width="50" height="35"></img>
+                <img id="logo" alt="Home" width="50" height="35"></img>
             </a>
             <div class="dropdown">
                 <button class="dropdownbtn">Tools

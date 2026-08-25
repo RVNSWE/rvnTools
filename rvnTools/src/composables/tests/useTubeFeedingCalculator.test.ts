@@ -1,5 +1,5 @@
 import { expect, test } from 'vitest'
-import { useTubeFeedCalculator } from '../useTubeFeedCalculator';
+import { useTubeFeedCalculator } from '../useTubeFeedCalculator'
 
 test('checks the flush volume is being set correctly according to bodyweight', () => {
     const comp = useTubeFeedCalculator();
