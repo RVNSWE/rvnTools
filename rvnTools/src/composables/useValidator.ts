@@ -1,5 +1,3 @@
-import { ref } from 'vue'
-
 export function useValidator() {
     // Check the input is a number within the required range
     function validateNumber(value: any, min: number, max: number) {

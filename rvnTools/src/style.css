@@ -1,21 +1,22 @@
 :root {
-  --text: #c7c7c7;
-  --text-h: #f3f4f6;
-  --bg: #141414;
-  --bg-s: #252e2e;
-  --bg-a: #304e4d;
-  --bg-s-border: #007a7a;
-  --button-h: #00b395;
-  --border: #1e3e47;
-  --accent: #84fcca;
-  --accent-bg: rgba(192, 132, 252, 0.15);
-  --accent-border: rgba(132, 252, 172, 0.5);
-  --social-bg: rgba(47, 48, 58, 0.5);
-  --shadow:
-    rgba(0, 0, 0, 0.4) 0 10px 15px -3px, rgba(0, 0, 0, 0.25) 0 4px 6px -2px;
+    --text: #c7c7c7;
+    --text-h: #f3f4f6;
+    --text-e: #fd6b7f;
+    --bg: #141414;
+    --bg-s: #007a7a;
+    --bg-a: #304e4d;
+    --bg-s-border: #007a7a;
+    --button-h: #00b395;
+    --border: #1e3e47;
+    --accent: #84fcca;
+    --accent-bg: rgba(192, 132, 252, 0.15);
+    --accent-border: rgba(132, 252, 172, 0.5);
+    --social-bg: rgba(47, 48, 58, 0.5);
+    --shadow:
+      rgba(0, 0, 0, 0.4) 0 10px 15px -3px, rgba(0, 0, 0, 0.25) 0 4px 6px -2px;
 
-  --sans: system-ui, 'Segoe UI', Roboto, sans-serif;
-  --heading: Calibri, Verdana, Geneva, Tahoma, sans-serif;
+  --sans: system-ui, Calibri, Verdana, Geneva, Tahoma, sans-serif;
+  --heading: system-ui, Calibri, Verdana, Geneva, Tahoma, sans-serif;
   --mono: ui-monospace, Consolas, monospace;
 
   --norm-img: url('./assets/50.png');
@@ -29,6 +30,7 @@
   text-rendering: optimizeLegibility;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
+  line-height: normal;
 
   @media (max-width: 1024px) {
     font-size: 16px;
@@ -39,6 +41,7 @@
   :root {
     --text: #c7c7c7;
     --text-h: #f3f4f6;
+    --text-e: #fd6b7f;
     --bg: #141414;
     --bg-s: #007a7a;
     --bg-a: #304e4d;
@@ -60,13 +63,11 @@
 
 html,
 body {
-  font-family: Calibri, Verdana, Geneva, Tahoma, sans-serif;
   margin: 0;
 }
 
 main {
   position: relative;
-  line-height: normal;
 }
 
 h1,
@@ -81,6 +82,7 @@ h1 {
   font-size: 42px;
   margin: 32px;
   padding-top: 1em;
+  padding-bottom: 0.5em;
 
   @media (max-width: 1024px) {
     font-size: 36px;
@@ -178,11 +180,21 @@ button {
   color: var(--text-h);
   background-color: var(--bg-s-border);
   font-family: inherit;
-  margin: 0;
+  margin: 1em;
+  margin-bottom: 2em;
 }
 
 button:hover {
   background-color: var(--button-h);
+}
+
+form {
+  margin: 2em;
+}
+
+input,
+select {
+  margin: 0.5em;
 }
 
 nav {
@@ -308,6 +320,42 @@ nav a:hover,
   margin-bottom: 2rem;
 }
 
+.error {
+  color: var(--text-e);
+}
+
+.shake-container {
+  display: inline-block;
+  will-change: transform;
+}
+
+.shake {
+  animation: shake 0.82s;
+}
+
+@keyframes shake {
+  10%,
+  90% {
+    transform: translate(-1px, 0);
+  }
+
+  20%,
+  80% {
+    transform: translate(2px, 0);
+  }
+
+  30%,
+  50%,
+  70% {
+    transform: translate(-4px, 0);
+  }
+
+  40%,
+  60% {
+    transform: translate(4px, 0);
+  }
+}
+
 #logo {
   content: var(--norm-img);
   height: auto;
@@ -340,4 +388,5 @@ input::-webkit-inner-spin-button {
 /* Remove spinner buttons from number input in Firefox */
 input[type=number] {
   -moz-appearance: textfield;
+  appearance: textfield;
 }
