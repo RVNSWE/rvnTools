@@ -173,8 +173,7 @@ function foodContainerText(containersPerDay: number) {
                 Start at full RER.
             </p>
             <p v-if="mealPlan.diluted.value">
-                Dilute the food with water at a rate of {{ calculatedVolumes[0].dilutionRate }} ml/g before drawing it
-                up to administer.
+                Dilute the food with the volume of water specified below before drawing it up to administer.
             </p>
             <p v-else>
                 Administer food and water separately.
