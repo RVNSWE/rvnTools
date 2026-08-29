@@ -36,7 +36,7 @@ export function useTubeFeedCalculator() {
         getMaxVolPerMeal(); // maximum volume per meal based on body weight
         getRer(); // RER calculation
         getFoodVolPerDay(); // food volume per day based on RER and kcal per gram
-        getContainersPerDay(); // number of containers per day
+        getContainersPerDay(); // containers of food used per day
         getDietWaterVol(); // water volume from diet
         getAdditionalWaterVol(); // additional water volume needed
         getTotalVolPerDay(); // total volume per day
@@ -47,11 +47,17 @@ export function useTubeFeedCalculator() {
 
         if (diluted.value)
         {
-            getRoundedDilutionRate(); // dilution rate if diluted
+            getRoundedDilutionRate();
+            foodVolPerMeal.value += waterVolPerMeal.value; // if diluted, add water volume to food volume for total volume per meal
         }
 
-        getRoundedFoodVolPerMeal(); // round food volume per meal to sensible number of decimals
-        getRoundedWaterVolPerMeal(); // round water volume per meal to sensible number of decimals
+        getRoundedFoodVolPerMeal(); // round to 0, 1 or 2 decimals depending on the volume
+
+        if (!diluted.value)
+        {
+            getRoundedWaterVolPerMeal(); // round to 0, 1 or 2 decimals depending on the volume
+        }
+
         getRoundedContainersPerDay(); // round containers per day to 1 decimal place
 
         formatFeedingPlan(); // create the formatted feeding plan
@@ -161,8 +167,6 @@ export function useTubeFeedCalculator() {
         {
             dilutionRate.value = Math.round(rawDilutionRate * 10) / 10; // otherwise, round to 1 decimal place
         }
-
-        foodVolPerMeal.value += waterVolPerMeal.value; // if diluted, add water volume to food volume for total volume per meal
     }
 
     function getRoundedFoodVolPerMeal() {

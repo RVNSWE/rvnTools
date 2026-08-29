@@ -271,7 +271,7 @@ function foodContainerText(containersPerDay: number) {
                 Dilute the food with the volume of water specified below before drawing it up to administer.
             </p>
             <p v-else>
-                Administer food and water separately.
+                Leave food undiluted, administer additional water separately.
             </p>
         </div>
 
@@ -279,9 +279,9 @@ function foodContainerText(containersPerDay: number) {
 
         <hr />
 
-        <h1>Tube Feeding Plan</h1>
+        <h1>Client Information Handout</h1>
         <div class="text-container">
-            <h2>Volume and frequency</h2>
+            <h2>Tube Feeding Instructions</h2>
             <ul v-for="meal in calculatedVolumes">
                 <li><strong><u>Day {{ meal.day }}:</u></strong></li>
                 <li>Flush Volume: <strong>{{ meal.flushVol }} ml</strong></li>
@@ -303,7 +303,7 @@ function foodContainerText(containersPerDay: number) {
                 <li>Suggested feeding schedule: <strong>|| <span v-for="time in meal.formattedPlan.value">{{ time }} ||
                         </span></strong>
                 </li>
-                <li>Containers per Day: <strong>{{ meal.containersPerDay }} {{
+                <li>Estimated amount of food used per day: <strong>{{ meal.containersPerDay }} {{
                     foodContainerText(meal.containersPerDay.value) }}</strong>
                 </li>
                 <br />

@@ -4,7 +4,6 @@
 <template>
     <hgroup>
         <h1>Veterinary Patient Care Tools</h1>
-        <h2 id="tools-subheading">A digital toolkit for RVNs</h2>
     </hgroup>
 
     <div class="centred-container">
