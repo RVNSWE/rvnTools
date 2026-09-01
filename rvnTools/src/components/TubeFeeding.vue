@@ -2,23 +2,22 @@
 import { ref } from 'vue'
 import { useTubeFeedCalculator } from '../composables/useTubeFeedCalculator'
 import { useValidator } from '../composables/useValidator'
+import { useState } from '../composables/useState'
 
 let calculatedVolumes = new Array()
-const calculating = ref(false)
-const calculated = ref(false)
-const error = ref(false)
-const valid = useValidator();
-const addressErrorsMessage = ref('');
-const shakeText = ref(false);
+const {
+    calculating,
+    calculated,
+    error,
+    addressErrorsMessage,
+    shakeText,
+    blankMessage,
+    warnError
+} = useState()
 
-function warnError() {
-    shakeText.value = true
-    setTimeout(() => {
-        shakeText.value = false
-    }, 1000)
-}
+const valid = useValidator()
 
-const mealPlan = {
+const userInput = {
     days: ref(3),
     species: ref('cat'),
     bodyWeight: ref(5),
@@ -28,8 +27,6 @@ const mealPlan = {
     waterPercentage: ref(77),
     diluted: ref(false)
 }
-
-const blankMessage = '';
 
 const message = {
     days: ref(blankMessage),
@@ -65,35 +62,35 @@ function processData() {
     message.waterPercentage.value = blankMessage;
     message.diluted.value = blankMessage;
 
-    if (!valid.validateNumber(mealPlan.days.value, 1, 5)) {
+    if (!valid.validateNumber(userInput.days.value, 1, 5)) {
         message.days.value = errorMessage.days.value;
         error.value = true;
     }
-    if (mealPlan.species.value == null) {
+    if (userInput.species.value == null) {
         message.species.value = errorMessage.species.value;
         error.value = true;
     }
-    if (!valid.validateNumber(mealPlan.bodyWeight.value, 0.01, 99.99)) {
+    if (!valid.validateNumber(userInput.bodyWeight.value, 0.01, 99.99)) {
         message.bodyWeight.value = errorMessage.bodyWeight.value;
         error.value = true;
     }
-    if (!valid.validateText(mealPlan.dietName.value, 60)) {
+    if (!valid.validateText(userInput.dietName.value, 60)) {
         message.dietName.value = errorMessage.dietName.value;
         error.value = true;
     }
-    if (!valid.validateNumber(mealPlan.kcalPerG.value, 0.01, 4.99)) {
+    if (!valid.validateNumber(userInput.kcalPerG.value, 0.01, 4.99)) {
         message.kcalPerG.value = errorMessage.kcalPerG.value;
         error.value = true;
     }
-    if (!valid.validateNumber(mealPlan.dietNetWeight.value, 0.01, 1999.99)) {
+    if (!valid.validateNumber(userInput.dietNetWeight.value, 0.01, 1999.99)) {
         message.dietNetWeight.value = errorMessage.dietNetWeight.value;
         error.value = true;
     }
-    if (!valid.validateNumber(mealPlan.waterPercentage.value, 0.01, 99.99)) {
+    if (!valid.validateNumber(userInput.waterPercentage.value, 0.01, 99.99)) {
         message.waterPercentage.value = errorMessage.waterPercentage.value;
         error.value = true;
     }
-    if (mealPlan.diluted.value == null) {
+    if (userInput.diluted.value == null) {
         message.diluted.value = errorMessage.diluted.value;
         error.value = true;
     }
@@ -101,17 +98,17 @@ function processData() {
 
     if (error.value == false) {
         addressErrorsMessage.value = blankMessage;
-        for (let thisDay = 1; thisDay < mealPlan.days.value + 1; thisDay++) {
-            const data = useTubeFeedCalculator()
+        for (let thisDay = 1; thisDay < userInput.days.value + 1; thisDay++) {
+            const data = useTubeFeedCalculator() // create a new instance of the tube feed calculator for each day
             data.day.value = thisDay; // set the day for the current iteration
-            data.days.value = mealPlan.days.value;
-            data.species.value = mealPlan.species.value;
-            data.bodyWeight.value = mealPlan.bodyWeight.value;
-            data.dietName.value = mealPlan.dietName.value;
-            data.kcalPerG.value = mealPlan.kcalPerG.value;
-            data.dietNetWeight.value = mealPlan.dietNetWeight.value;
-            data.waterPercentage.value = mealPlan.waterPercentage.value;
-            data.diluted.value = mealPlan.diluted.value;
+            data.days.value = userInput.days.value;
+            data.species.value = userInput.species.value;
+            data.bodyWeight.value = userInput.bodyWeight.value;
+            data.dietName.value = userInput.dietName.value;
+            data.kcalPerG.value = userInput.kcalPerG.value;
+            data.dietNetWeight.value = userInput.dietNetWeight.value;
+            data.waterPercentage.value = userInput.waterPercentage.value;
+            data.diluted.value = userInput.diluted.value;
 
             data.calculate(); // perform the calculations for the current day
             calculatedVolumes.push(data); // store the calculated data for the current day in the array
@@ -126,14 +123,14 @@ function processData() {
 }
 
 function reset() {
-    mealPlan.days.value = 3;
-    mealPlan.species.value = 'cat';
-    mealPlan.bodyWeight.value = 5;
-    mealPlan.dietName.value = 'Convalescence';
-    mealPlan.kcalPerG.value = 1.128;
-    mealPlan.dietNetWeight.value = 195;
-    mealPlan.waterPercentage.value = 77;
-    mealPlan.diluted.value = false;
+    userInput.days.value = 3;
+    userInput.species.value = 'cat';
+    userInput.bodyWeight.value = 5;
+    userInput.dietName.value = 'Convalescence';
+    userInput.kcalPerG.value = 1.128;
+    userInput.dietNetWeight.value = 195;
+    userInput.waterPercentage.value = 77;
+    userInput.diluted.value = false;
     calculatedVolumes = [];
     calculated.value = false;
 }
@@ -166,7 +163,7 @@ function foodContainerText(containersPerDay: number) {
             <div class="tool-container">
                 <div class="flex-item">
                     <label for="species">Select species:</label>
-                    <select id="species" v-model="mealPlan.species.value">
+                    <select id="species" v-model="userInput.species.value">
                         <option disabled value="">Please select one</option>
                         <option value="cat">Cat</option>
                         <option value="dog">Dog</option>
@@ -176,7 +173,7 @@ function foodContainerText(containersPerDay: number) {
 
                 <div class="flex-item">
                     <label for="bodyWeight">Enter body weight (kg):</label>
-                    <input type="decimal" id="bodyWeight" v-model="mealPlan.bodyWeight.value" />
+                    <input type="decimal" id="bodyWeight" v-model="userInput.bodyWeight.value" />
                     <p class="error">{{ message.bodyWeight.value }}</p>
                 </div>
             </div>
@@ -191,25 +188,25 @@ function foodContainerText(containersPerDay: number) {
                 <div class="flex-item">
                     <label for="dietName">Enter diet name:</label>
                     <input type="text" minlength="0" maxlength="30" id="dietName"
-                        v-model.trim="mealPlan.dietName.value" />
+                        v-model.trim="userInput.dietName.value" />
                     <p class="error">{{ message.dietName.value }}</p>
                 </div>
 
                 <div class="flex-item">
                     <label for="kcalPerG">Enter kcal per gram:</label>
-                    <input type="decimal" id="kcalPerG" v-model="mealPlan.kcalPerG.value" />
+                    <input type="decimal" id="kcalPerG" v-model="userInput.kcalPerG.value" />
                     <p class="error">{{ message.kcalPerG.value }}</p>
                 </div>
 
                 <div class="flex-item">
                     <label for="dietNetWeight">Enter diet net weight (g):</label>
-                    <input type="decimal" id="dietNetWeight" v-model="mealPlan.dietNetWeight.value" />
+                    <input type="decimal" id="dietNetWeight" v-model="userInput.dietNetWeight.value" />
                     <p class="error">{{ message.dietNetWeight.value }}</p>
                 </div>
 
                 <div class="flex-item">
                     <label for="waterPercentage">Enter diet water percentage:</label>
-                    <input type="decimal" id="waterPercentage" v-model="mealPlan.waterPercentage.value" />
+                    <input type="decimal" id="waterPercentage" v-model="userInput.waterPercentage.value" />
                     <p class="error">{{ message.waterPercentage.value }}</p>
                 </div>
             </div>
@@ -225,18 +222,18 @@ function foodContainerText(containersPerDay: number) {
             <div class="tool-container">
                 <div class="flex-item">
                     <label for="days">Number of days to re-feed over:</label>
-                    <input type="decimal" id="days" v-model="mealPlan.days.value" />
+                    <input type="decimal" id="days" v-model="userInput.days.value" />
                     <p class="error">{{ message.days.value }}</p>
                 </div>
 
                 <div class="flex-item">
                     <label for="diluted">Dilute food with water or administer separately?:</label>
-                    <select id="diluted" v-model="mealPlan.diluted.value">
+                    <select id="diluted" v-model="userInput.diluted.value">
                         <option disabled value="">Please select one</option>
                         <option value="false">Separate</option>
                         <option value="true">Diluted</option>
-                        <p class="error">{{ message.diluted.value }}</p>
                     </select>
+                    <p class="error">{{ message.diluted.value }}</p>
                 </div>
             </div>
         </form>
@@ -253,21 +250,21 @@ function foodContainerText(containersPerDay: number) {
 
         <div>
             <p>
-                Patient: {{ mealPlan.bodyWeight }} kg {{ mealPlan.species }}.
+                Patient: {{ userInput.bodyWeight }} kg {{ userInput.species }}.
             </p>
             <p>
-                Diet: {{ mealPlan.dietName }},
-                {{ mealPlan.kcalPerG }} kcal/g,
-                {{ mealPlan.waterPercentage }} % moisture content,
-                {{ mealPlan.dietNetWeight }} g per container.
+                Diet: {{ userInput.dietName }},
+                {{ userInput.kcalPerG }} kcal/g,
+                {{ userInput.waterPercentage }} % moisture content,
+                {{ userInput.dietNetWeight }} g per container.
             </p>
-            <p v-if="mealPlan.days.value > 1">
-                Increase from 1/{{ mealPlan.days }} to full RER over {{ mealPlan.days }} days.
+            <p v-if="userInput.days.value > 1">
+                Increase from 1/{{ userInput.days }} to full RER over {{ userInput.days }} days.
             </p>
             <p v-else>
                 Start at full RER.
             </p>
-            <p v-if="mealPlan.diluted.value">
+            <p v-if="userInput.diluted.value">
                 Dilute the food with the volume of water specified below before drawing it up to administer.
             </p>
             <p v-else>
@@ -288,24 +285,21 @@ function foodContainerText(containersPerDay: number) {
                 <div v-if="meal.diluted.value">
                     <li>Volume per meal: <strong>{{ meal.foodVolPerMeal }} ml</strong></li>
                     <li v-if="meal.dilutionRate.value > 0">Water: <strong>{{ meal.dilutionRate }} ml of water per gram
-                            of
-                            food</strong>
-                    </li>
+                            of food</strong></li>
                 </div>
                 <div v-else>
                     <li>Food per meal: <strong>{{ meal.foodVolPerMeal }} ml</strong></li>
-                    <li v-if="meal.waterVolPerMeal.value > 0">Water per meal: <strong>{{ meal.waterVolPerMeal }}
+                    <li v-if="meal.waterVolPerMeal.value > 0">Additional water per meal: <strong>{{ meal.waterVolPerMeal
+                            }}
                             ml</strong></li>
                 </div>
                 <li>Meals per day: <strong>{{ meal.mealsPerDay }}</strong></li>
-                <li>Estimated amount of food used per day: <strong>{{ meal.containersPerDay }} {{
-                    foodContainerText(meal.containersPerDay.value) }}</strong></li>
+                <li>Estimated amount of food used per day: <strong>{{ meal.containersPerDay }}
+                        {{ foodContainerText(meal.containersPerDay.value) }}</strong></li>
                 <li>Suggested feeding schedule: <strong>|| <span v-for="time in meal.formattedPlan.value">{{ time }} ||
-                        </span></strong>
-                </li>
-                <li>Estimated amount of food used per day: <strong>{{ meal.containersPerDay }} {{
-                    foodContainerText(meal.containersPerDay.value) }}</strong>
-                </li>
+                        </span></strong></li>
+                <li>Estimated amount of food used per day: <strong>{{ meal.containersPerDay }}
+                        {{ foodContainerText(meal.containersPerDay.value) }}</strong></li>
                 <br />
             </ul>
             <p>
@@ -335,7 +329,7 @@ function foodContainerText(containersPerDay: number) {
                 need to administer for this meal. If your pet has not eaten on their own, prepare the volume
                 listed above.
             </p>
-            <p v-if="mealPlan.diluted.value">
+            <p v-if="userInput.diluted.value">
                 If a dilution rate is provided in the instructions above, prepare a portion of food mixed with
                 water at the dilution rate specified. From this, draw up the volume to be administered into a
                 separate syringe.
