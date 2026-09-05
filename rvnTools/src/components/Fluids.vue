@@ -118,7 +118,7 @@ function processData() {
 
     if (error.value == false) {
         addressErrorsMessage.value = blankMessage;
-        data.calculate(); // perform the calculations for the current day
+        data.calculate(); // perform the calculations
         calculated.value = true;
     }
     else {
@@ -148,7 +148,7 @@ function reset() {
     <title>Fluid Ins and Outs Calculator</title>
 
     <div v-if="!calculated">
-        <h1>Generate Tube Feeding Plan</h1>
+        <h1>Estimate Fluid Balance</h1>
 
         <form>
             <h2>General Information</h2>
@@ -173,7 +173,7 @@ function reset() {
                 </div>
             </div>
 
-            <h2>Intake</h2>
+            <h2>Fluid Intake</h2>
             <p>
                 Please enter the total volume of fluids administered over the monitoring
                 period. This includes IV fluids, oral fluids, and any other sources of
@@ -182,13 +182,13 @@ function reset() {
             </p>
             <div class="tool-container">
                 <div class="flex-item">
-                    <label for="ivFluidIntake">Water intake from IVFT (ml):</label>
+                    <label for="ivFluidIntake">Total intake from IVFT (ml):</label>
                     <input type="decimal" id="ivFluidIntake" v-model.decimal="data.ivFluidIntake.value" />
                     <p class="error">{{ message.ivFluidIntake.value }}</p>
                 </div>
 
                 <div class="flex-item">
-                    <label for="oralFluidIntake">Oral fluid intake (ml):</label>
+                    <label for="oralFluidIntake">Oral water (ml):</label>
                     <input type="decimal" id="oralFluidIntake" v-model.decimal="data.oralFluidIntake.value" />
                     <p class="error">{{ message.oralFluidIntake.value }}</p>
                 </div>
@@ -206,7 +206,7 @@ function reset() {
                 </div>
             </div>
 
-            <h2>Output</h2>
+            <h2>Fluid Output</h2>
             <p>
                 Please enter the total volume of fluids lost over the monitoring period.
                 This includes urine output, vomitus, diarrhoea, and any other sources of
@@ -214,7 +214,7 @@ function reset() {
             </p>
             <div class="tool-container">
                 <div class="flex-item">
-                    <label for="urineOutput">Urine output (ml):</label>
+                    <label for="urineOutput">Urine (ml):</label>
                     <input type="decimal" id="urineOutput" v-model.decimal="data.urineOutput.value" />
                     <p class="error">{{ message.urineOutput.value }}</p>
                 </div>
