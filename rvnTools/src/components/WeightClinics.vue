@@ -116,46 +116,55 @@ function reset() {
                     <input type="decimal" id="bcs" v-model.decimal="data.bcs.value" />
                     <p class="error">{{ message.bcs.value }}</p>
                 </div>
-                
+
                 <div class="flex-item">
                     <label for="weeksSinceLastWeighed">Number of weeks since last weighed:</label>
-                    <input type="decimal" id="weeksSinceLastWeighed" v-model.decimal="data.weeksSinceLastWeighed.value" />
+                    <input type="decimal" id="weeksSinceLastWeighed"
+                        v-model.decimal="data.weeksSinceLastWeighed.value" />
                     <p class="error">{{ message.weeksSinceLastWeighed.value }}</p>
                 </div>
 
                 <div class="flex-item">
                     <label for="weeksUntilNextWeighed">Number of weeks until next weighed:</label>
-                    <input type="decimal" id="weeksUntilNextWeighed" v-model.decimal="data.weeksUntilNextWeighed.value" />
+                    <input type="decimal" id="weeksUntilNextWeighed"
+                        v-model.decimal="data.weeksUntilNextWeighed.value" />
                     <p class="error">{{ message.weeksUntilNextWeighed.value }}</p>
                 </div>
             </div>
-        </form>
 
-        <div class="shake-container" :class="{ shake: shakeText }">
-            <p class="error">{{ addressErrorsMessage }}</p>
-        </div>
-        <br />
-        <button @click="processData()">Calculate</button>
+            <div class="shake-container" :class="{ shake: shakeText }">
+                <p class="error">{{ addressErrorsMessage }}</p>
+            </div>
+            <br />
+            <button @click="processData()">Calculate</button>
+        </form>
     </div>
 
     <div v-else>
         <h1>Weight Management Analysis</h1>
 
-        <p>Based on data collected over a <strong>{{ data.monitoringDuration }} hour</strong>
-            period for a <strong>{{ data.bodyWeight }} kg</strong> patient fed a diet
-            containing <strong>{{ data.foodWaterPercentage }}%</strong> water.
+        <p>
+            The patient weighs <strong>{{ data.currentBodyWeight }}</strong> kg, has a
+            BCS of <strong>{{ data.bcs }}</strong>/9, was last weighed
+            <strong>{{ data.weeksSinceLastWeighed }}</strong> weeks ago at
+            <strong>{{ data.lastBodyWeight }}</strong> kg, and is next due a weight check in
+            <strong>{{ data.weeksUntilNextWeighed }}</strong> weeks.
+        </p>
+        <p>
+            The below figures are estimates, and the 'ideal' body weight may not be
+            realistic for extremely overweight patients.
         </p>
 
         <div class="text-container">
             <ul>
-                <li>Total intake: <strong>{{ data.totalIntake }} ml per hour</strong></li>
-                <li>Total output: <strong>{{ data.totalOutput }} ml per hour</strong></li>
-                <li>Difference: <strong>{{ data.differenceMl }} ml</strong> ({{ data.differencePercent }}%)</li>
-                <li>Intake to output ratio: <strong>{{ data.inOutRatio }} : 1</strong></li>
+                <li>Ideal body weight: <strong>{{ data.endTarget }} kg</strong></li>
+                <li>Target for next weight check: <strong>{{ data.nextTarget }} kg</strong></li>
+                <li>Weekly % weight loss since last check: <strong>{{ data.weeklyPercentWeightLost
+                        }}%</strong></li>
             </ul>
-            <p>Comment: <strong>{{ data.commentAdvice }}</strong></p>
+            <p>{{ data.comment }}</p>
         </div>
-            
+
         <button @click="reset()">Reset</button>
     </div>
 

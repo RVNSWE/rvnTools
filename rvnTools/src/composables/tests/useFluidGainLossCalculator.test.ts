@@ -64,7 +64,7 @@ test('calculates total intake correctly', () => {
     calculator.otherFluidIntake.value = 1
     calculator.waterFromFood.value = 7.7
     calculator.getTotalIntake()
-    expect(calculator.totalIntake.value).toBeCloseTo(11.62, 2)
+    expect(calculator.totalIntake.value).toBeCloseTo(11.6, 2)
 
     // Test case 3:
     // bodyWeight = 10
@@ -116,7 +116,7 @@ test('calculates total output correctly', () => {
     calculator.otherFluidLoss.value = 1
     calculator.monitoringDuration.value = 6
     calculator.getTotalOutput()
-    expect(calculator.totalOutput.value).toBeCloseTo(0.83, 2)
+    expect(calculator.totalOutput.value).toBeCloseTo(0.8, 2)
 
     // Test case 3:
     // bodyWeight = 10

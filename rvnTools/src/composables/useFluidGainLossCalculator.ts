@@ -19,7 +19,7 @@ export function useFluidGainLossCalculator() {
     const differencePercent = ref(0)
     const waterFromFood = ref(0)
     const inOutRatio = ref(0)
-    const commentAdvice = ref('')
+    const comment = ref('')
 
     function calculate() {
         getWaterFromFood();
@@ -28,7 +28,7 @@ export function useFluidGainLossCalculator() {
         getDifferenceMl();
         getDifferencePercent();
         getInOutRatio();
-        generateComments();
+        generateComment();
     }
 
     function getWaterFromFood() {
@@ -36,11 +36,11 @@ export function useFluidGainLossCalculator() {
     }
 
     function getTotalIntake() {
-        totalIntake.value = Math.round((Number(ivFluidIntake.value) + Number(oralFluidIntake.value) + Number(otherFluidIntake.value) + Number(waterFromFood.value)) / Number(monitoringDuration.value) * 100) / 100;
+        totalIntake.value = Math.round((Number(ivFluidIntake.value) + Number(oralFluidIntake.value) + Number(otherFluidIntake.value) + Number(waterFromFood.value)) / Number(monitoringDuration.value) * 10) / 10;
     }
 
     function getTotalOutput() {
-        totalOutput.value = Math.round((Number(urineOutput.value) + Number(volVomitus.value) + Number(volDiarrhoea.value) + Number(otherFluidLoss.value)) / Number(monitoringDuration.value) * 100) / 100;
+        totalOutput.value = Math.round((Number(urineOutput.value) + Number(volVomitus.value) + Number(volDiarrhoea.value) + Number(otherFluidLoss.value)) / Number(monitoringDuration.value) * 10) / 10;
     }
 
     function getDifferenceMl() {
@@ -55,13 +55,13 @@ export function useFluidGainLossCalculator() {
         inOutRatio.value = Math.round((totalIntake.value / totalOutput.value) * 10) / 10;
     }
 
-    function generateComments() {
+    function generateComment() {
         if (differencePercent.value < -10) {
-            commentAdvice.value = 'possible deficit - consider increasing intake or investigating causes of fluid loss.';
+            comment.value = 'Possible deficit - consider increasing intake or investigating causes of fluid loss.';
         } else if (differencePercent.value > 10) {
-            commentAdvice.value = 'possible surplus - consider reducing intake or investigating causes of fluid retention.';
+            comment.value = 'Possible surplus - consider reducing intake or investigating causes of fluid retention.';
         } else {
-            commentAdvice.value = 'fluid balance is within acceptable limits.';
+            comment.value = 'Fluid balance is within acceptable limits.';
         }
     }
 
@@ -83,7 +83,7 @@ export function useFluidGainLossCalculator() {
         differenceMl,
         differencePercent,
         inOutRatio,
-        commentAdvice,
+        comment,
         calculate,
         getWaterFromFood,
         getTotalIntake,

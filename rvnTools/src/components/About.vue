@@ -4,7 +4,7 @@
 <template>
     <title>About</title>
 
-    <div class="main">
+    <div>
         <h1>About Veterinary Patient Care Tools</h1>
 
         <p>

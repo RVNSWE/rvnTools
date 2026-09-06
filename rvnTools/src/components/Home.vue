@@ -15,14 +15,14 @@
         </a>
         <a href="#/weight-clinics">
             <section class="centred-container">
-                <h3>Weight Clinics</h3>
+                <h3>Weight Management</h3>
                 <p>Estimates the ideal body weight, the next target weight, and % weight loss per week since the last appointment.</p>
             </section>
         </a>
         <a href="#/fluids">
             <section class="centred-container">
                 <h3>Fluid Ins and Outs</h3>
-                <p>Gives an overview of fluid intake vs output, taking into account metabolic needs and hydration status.</p>
+                <p>Evaluates fluid intake and output, taking into account metabolic needs and hydration status.</p>
             </section>
         </a>
     </div>

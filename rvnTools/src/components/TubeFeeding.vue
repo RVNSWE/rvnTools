@@ -236,13 +236,13 @@ function foodContainerText(containersPerDay: number) {
                     <p class="error">{{ message.diluted.value }}</p>
                 </div>
             </div>
-        </form>
 
-        <div class="shake-container" :class="{ shake: shakeText }">
-            <p class="error">{{ addressErrorsMessage }}</p>
-        </div>
-        <br />
-        <button @click="processData()">Calculate</button>
+            <div class="shake-container" :class="{ shake: shakeText }">
+                <p class="error">{{ addressErrorsMessage }}</p>
+            </div>
+            <br />
+            <button @click="processData()">Calculate</button>
+        </form>
     </div>
 
     <div v-else>
@@ -290,7 +290,7 @@ function foodContainerText(containersPerDay: number) {
                 <div v-else>
                     <li>Food per meal: <strong>{{ meal.foodVolPerMeal }} ml</strong></li>
                     <li v-if="meal.waterVolPerMeal.value > 0">Additional water per meal: <strong>{{ meal.waterVolPerMeal
-                            }}
+                    }}
                             ml</strong></li>
                 </div>
                 <li>Meals per day: <strong>{{ meal.mealsPerDay }}</strong></li>

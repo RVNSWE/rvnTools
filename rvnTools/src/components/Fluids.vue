@@ -234,13 +234,13 @@ function reset() {
                     <p class="error">{{ message.otherFluidLoss.value }}</p>
                 </div>
             </div>
-        </form>
 
-        <div class="shake-container" :class="{ shake: shakeText }">
-            <p class="error">{{ addressErrorsMessage }}</p>
-        </div>
-        <br />
-        <button @click="processData()">Calculate</button>
+            <div class="shake-container" :class="{ shake: shakeText }">
+                <p class="error">{{ addressErrorsMessage }}</p>
+            </div>
+            <br />
+            <button @click="processData()">Calculate</button>
+        </form>
     </div>
 
     <div v-else>
@@ -248,19 +248,19 @@ function reset() {
 
         <p>Based on data collected over a <strong>{{ data.monitoringDuration }} hour</strong>
             period for a <strong>{{ data.bodyWeight }} kg</strong> patient fed a diet
-            containing <strong>{{ data.foodWaterPercentage }}%</strong> water.
+            containing <strong>{{ data.foodWaterPercentage }}%</strong> water, with an overall
+            fluid intake of <strong>{{ data.totalIntake }}</strong> ml per hour and an output of
+            <strong>{{ data.totalOutput }}</strong> ml per hour.
         </p>
 
         <div class="text-container">
             <ul>
-                <li>Total intake: <strong>{{ data.totalIntake }} ml per hour</strong></li>
-                <li>Total output: <strong>{{ data.totalOutput }} ml per hour</strong></li>
-                <li>Difference: <strong>{{ data.differenceMl }} ml</strong> ({{ data.differencePercent }}%)</li>
                 <li>Intake to output ratio: <strong>{{ data.inOutRatio }} : 1</strong></li>
+                <li>Difference: <strong>{{ data.differencePercent }}%</strong> ({{ data.differenceMl }} ml)</li>
             </ul>
-            <p>Comment: <strong>{{ data.commentAdvice }}</strong></p>
+            <p>Comment: <strong>{{ data.comment }}</strong></p>
         </div>
-            
+
         <button @click="reset()">Reset</button>
     </div>
 </template>
