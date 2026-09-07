@@ -22,6 +22,18 @@ export function useFluidGainLossCalculator() {
     const comment = ref('')
 
     function calculate() {
+        bodyWeight.value = Number(bodyWeight.value);
+        monitoringDuration.value = Number(monitoringDuration.value);
+        ivFluidIntake.value = Number(ivFluidIntake.value);
+        oralFluidIntake.value = Number(oralFluidIntake.value);
+        otherFluidIntake.value = Number(otherFluidIntake.value);
+        foodWaterPercentage.value = Number(foodWaterPercentage.value);
+        volFoodEaten.value = Number(volFoodEaten.value);
+        urineOutput.value = Number(urineOutput.value);
+        volVomitus.value = Number(volVomitus.value);
+        volDiarrhoea.value = Number(volDiarrhoea.value);
+        otherFluidLoss.value = Number(otherFluidLoss.value);
+
         getWaterFromFood();
         getTotalIntake();
         getTotalOutput();
@@ -32,15 +44,15 @@ export function useFluidGainLossCalculator() {
     }
 
     function getWaterFromFood() {
-        waterFromFood.value = Math.round(Number(foodWaterPercentage.value) / 100 * Number(volFoodEaten.value) * 100) / 100;
+        waterFromFood.value = Math.round(foodWaterPercentage.value / 100 * volFoodEaten.value * 100) / 100;
     }
 
     function getTotalIntake() {
-        totalIntake.value = Math.round((Number(ivFluidIntake.value) + Number(oralFluidIntake.value) + Number(otherFluidIntake.value) + Number(waterFromFood.value)) / Number(monitoringDuration.value) * 10) / 10;
+        totalIntake.value = Math.round((ivFluidIntake.value + oralFluidIntake.value + otherFluidIntake.value + waterFromFood.value) / monitoringDuration.value * 10) / 10;
     }
 
     function getTotalOutput() {
-        totalOutput.value = Math.round((Number(urineOutput.value) + Number(volVomitus.value) + Number(volDiarrhoea.value) + Number(otherFluidLoss.value)) / Number(monitoringDuration.value) * 10) / 10;
+        totalOutput.value = Math.round((urineOutput.value + volVomitus.value + volDiarrhoea.value + otherFluidLoss.value) / monitoringDuration.value * 10) / 10;
     }
 
     function getDifferenceMl() {
@@ -48,7 +60,7 @@ export function useFluidGainLossCalculator() {
     }
 
     function getDifferencePercent() {
-        differencePercent.value = Math.round((differenceMl.value / Number(totalIntake.value)) * 1000) / 10;
+        differencePercent.value = Math.round((differenceMl.value / totalIntake.value) * 1000) / 10;
     }
 
     function getInOutRatio() {

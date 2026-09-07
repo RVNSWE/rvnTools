@@ -1,11 +1,11 @@
 import { ref } from 'vue'
 
 export function useWeightClinicCalculator() {
-    const currentBodyWeight = ref(10)
-    const lastBodyWeight = ref(11)
-    const bcs = ref(9)
-    const weeksSinceLastWeighed = ref(4)
-    const weeksUntilNextWeighed = ref(4)
+    const currentBodyWeight = ref(0)
+    const lastBodyWeight = ref(0)
+    const bcs = ref(0)
+    const weeksSinceLastWeighed = ref(0)
+    const weeksUntilNextWeighed = ref(0)
 
     const weightLost = ref(0)
     const percentWeightLost = ref(0)

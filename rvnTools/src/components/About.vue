@@ -52,7 +52,7 @@
             <p>
                 Now, I'm watching for the right software engineering role to move into while slowly patching the
                 void in IT solutions for RVN-led patient care. With tablets, smartphones and laptops now
-                affordable enough to be owned by most children, the industry no longer has any financial excuse
+                affordable enough to be owned by most children, the industry has lost any financial excuse
                 for providing individual computer terminals to every member of practice staff except those
                 responsible for patient care. I can't force investment in RVNs and the patients whose care and
                 treatment they administer, but I can help to gently pull the profession's technological future
