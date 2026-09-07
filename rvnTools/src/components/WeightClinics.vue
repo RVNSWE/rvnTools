@@ -95,7 +95,7 @@ function reset() {
 
     <div v-if="!calculated">
         <h1>Calculate Progress and Targets</h1>
-
+        <br />
         <form>
             <div class="tool-container">
 

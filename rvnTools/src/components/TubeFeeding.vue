@@ -157,7 +157,7 @@ function foodContainerText(containersPerDay: number) {
 
     <div v-if="!calculated">
         <h1>Generate Tube Feeding Plan</h1>
-
+        <br />
         <form>
             <h2>Patient Information</h2>
             <div class="tool-container">

@@ -149,7 +149,7 @@ function reset() {
 
     <div v-if="!calculated">
         <h1>Estimate Fluid Balance</h1>
-
+        <br />
         <form>
             <h2>General Information</h2>
             <div class="tool-container">
