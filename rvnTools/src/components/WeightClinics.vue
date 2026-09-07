@@ -14,23 +14,33 @@ const {
     warnError
 } = useState()
 
-const valid = useValidator()
 const data = useWeightClinicCalculator();
+const valid = useValidator()
+
+const userInput = {
+    currentBodyWeight: ref(''),
+    lastBodyWeight: ref(''),
+    bcs: ref(''),
+    weeksSinceLastWeighed: ref(''),
+    weeksUntilNextWeighed: ref('')
+}
 
 const message = {
     currentBodyWeight: ref(blankMessage),
     lastBodyWeight: ref(blankMessage),
+    lastBodyWeightInvalid: ref(blankMessage),
     bcs: ref(blankMessage),
     weeksSinceLastWeighed: ref(blankMessage),
     weeksUntilNextWeighed: ref(blankMessage)
 }
 
 const errorMessage = {
-    currentBodyWeight: ref('Please enter a number between 0 and 100'),
-    lastBodyWeight: ref('Please enter a number between 0 and 100'),
+    currentBodyWeight: ref('Please enter a number (eg. 10.5) between 0 and 100'),
+    lastBodyWeight: ref('Please enter a number (eg. 11.5) between 0 and 100'),
+    lastBodyWeightInvalid: ref('Last body weight must be less than current body weight'),
     bcs: ref('Please enter a number from 1 to 9'),
-    weeksSinceLastWeighed: ref('please enter a number between 0 and 52'),
-    weeksUntilNextWeighed: ref('please enter a number between 0 and 52')
+    weeksSinceLastWeighed: ref('Please enter a number between 0 and 52'),
+    weeksUntilNextWeighed: ref('Please enter a number between 0 and 52')
 }
 
 function processData() {
@@ -38,31 +48,36 @@ function processData() {
     error.value = false;
     message.currentBodyWeight.value = blankMessage;
     message.lastBodyWeight.value = blankMessage;
+    message.lastBodyWeightInvalid.value = blankMessage;
     message.bcs.value = blankMessage;
     message.weeksSinceLastWeighed.value = blankMessage;
     message.weeksUntilNextWeighed.value = blankMessage;
 
-    if (!valid.validateNumber(data.currentBodyWeight.value, 0.01, 99.99)) {
+    if (!valid.validateNumber(userInput.currentBodyWeight.value, 0.01, 99.99)) {
         message.currentBodyWeight.value = errorMessage.currentBodyWeight.value;
         error.value = true;
     }
 
-    if (!valid.validateNumber(data.lastBodyWeight.value, 0.01, 99.99)) {
+    if (!valid.validateNumber(userInput.lastBodyWeight.value, 0.01, 99.99)) {
         message.lastBodyWeight.value = errorMessage.lastBodyWeight.value;
         error.value = true;
     }
+    if (userInput.lastBodyWeight.value <= userInput.currentBodyWeight.value) {
+        message.lastBodyWeightInvalid.value = errorMessage.lastBodyWeightInvalid.value;
+        error.value = true;
+    }
 
-    if (!valid.validateNumber(data.bcs.value, 1, 9)) {
+    if (!valid.validateNumber(userInput.bcs.value, 1, 9)) {
         message.bcs.value = errorMessage.bcs.value;
         error.value = true;
     }
 
-    if (!valid.validateNumber(data.weeksSinceLastWeighed.value, 0.01, 52)) {
+    if (!valid.validateNumber(userInput.weeksSinceLastWeighed.value, 0.01, 52)) {
         message.weeksSinceLastWeighed.value = errorMessage.weeksSinceLastWeighed.value;
         error.value = true;
     }
 
-    if (!valid.validateNumber(data.weeksUntilNextWeighed.value, 0.01, 52)) {
+    if (!valid.validateNumber(userInput.weeksUntilNextWeighed.value, 0.01, 52)) {
         message.weeksUntilNextWeighed.value = errorMessage.weeksUntilNextWeighed.value;
         error.value = true;
     }
@@ -70,6 +85,11 @@ function processData() {
 
     if (error.value == false) {
         addressErrorsMessage.value = blankMessage;
+        data.currentBodyWeight.value = Number(userInput.currentBodyWeight.value);
+        data.lastBodyWeight.value = Number(userInput.lastBodyWeight.value);
+        data.bcs.value = Number(userInput.bcs.value);
+        data.weeksSinceLastWeighed.value = Number(userInput.weeksSinceLastWeighed.value);
+        data.weeksUntilNextWeighed.value = Number(userInput.weeksUntilNextWeighed.value);
         data.calculate(); // perform the calculations
         calculated.value = true;
     }
@@ -81,11 +101,11 @@ function processData() {
 }
 
 function reset() {
-    data.currentBodyWeight.value = 0;
-    data.lastBodyWeight.value = 0;
-    data.bcs.value = 0;
-    data.weeksSinceLastWeighed.value = 0;
-    data.weeksUntilNextWeighed.value = 0;
+    userInput.currentBodyWeight.value = '';
+    userInput.lastBodyWeight.value = '';
+    userInput.bcs.value = '';
+    userInput.weeksSinceLastWeighed.value = '';
+    userInput.weeksUntilNextWeighed.value = '';
     calculated.value = false;
 }
 </script>
@@ -96,38 +116,42 @@ function reset() {
     <div v-if="!calculated">
         <h1>Calculate Progress and Targets</h1>
         <br />
+        <p>
+            Estimates an overweight patient's ideal body weight, a reasonable target for the next weight
+            check, and the percentage weight loss per week since last time.
+        </p>
         <form>
             <div class="tool-container">
 
                 <div class="flex-item">
                     <label for="currentBodyWeight">Current body weight (kg):</label>
-                    <input type="decimal" id="currentBodyWeight" v-model.decimal="data.currentBodyWeight.value" />
+                    <input type="decimal" id="currentBodyWeight" v-model.decimal="userInput.currentBodyWeight.value" />
                     <p class="error">{{ message.currentBodyWeight.value }}</p>
                 </div>
 
                 <div class="flex-item">
                     <label for="lastBodyWeight">Last body weight (kg):</label>
-                    <input type="decimal" id="lastBodyWeight" v-model.decimal="data.lastBodyWeight.value" />
+                    <input type="decimal" id="lastBodyWeight" v-model.decimal="userInput.lastBodyWeight.value" />
                     <p class="error">{{ message.lastBodyWeight.value }}</p>
                 </div>
 
                 <div class="flex-item">
                     <label for="bcs">Body Condition Score (1-9):</label>
-                    <input type="decimal" id="bcs" v-model.decimal="data.bcs.value" />
+                    <input type="decimal" id="bcs" v-model.decimal="userInput.bcs.value" />
                     <p class="error">{{ message.bcs.value }}</p>
                 </div>
 
                 <div class="flex-item">
                     <label for="weeksSinceLastWeighed">Number of weeks since last weighed:</label>
                     <input type="decimal" id="weeksSinceLastWeighed"
-                        v-model.decimal="data.weeksSinceLastWeighed.value" />
+                        v-model.decimal="userInput.weeksSinceLastWeighed.value" />
                     <p class="error">{{ message.weeksSinceLastWeighed.value }}</p>
                 </div>
 
                 <div class="flex-item">
                     <label for="weeksUntilNextWeighed">Number of weeks until next weighed:</label>
                     <input type="decimal" id="weeksUntilNextWeighed"
-                        v-model.decimal="data.weeksUntilNextWeighed.value" />
+                        v-model.decimal="userInput.weeksUntilNextWeighed.value" />
                     <p class="error">{{ message.weeksUntilNextWeighed.value }}</p>
                 </div>
             </div>

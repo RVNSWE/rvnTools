@@ -21,6 +21,7 @@ export function useWeightClinicCalculator() {
         bcs.value = Number(bcs.value);
         weeksSinceLastWeighed.value = Number(weeksSinceLastWeighed.value);
         weeksUntilNextWeighed.value = Number(weeksUntilNextWeighed.value);
+
         setBcsModifier();
         setWeightLost();
         setPercentWeightLost()
@@ -104,13 +105,13 @@ export function useWeightClinicCalculator() {
 
     function generateComment() {
         if (weeklyPercentWeightLost.value < 0) {
-            comment.value = "The patient's body weight has increased. If the previous and current weights were entered correctly, consider reducing the amount fed by 10% until the patient is losing 0.5 - 1.5% body weight per week.";
+            comment.value = "The patient's body weight has increased. Check whether the current and previous body weights were entered correctly.";
         } else if (weeklyPercentWeightLost.value < 0.5) {
-            comment.value = "A decrease of below 0.5% per week may indicate the current diet plan is not effective enough. Consider reducing the amount fed by 10% until the patient is losing 0.5 - 1.5% body weight per week.";
-        } else if (weeklyPercentWeightLost.value > 1.5) {
-            comment.value = "A greater than 1.5% decrease per week may indicate nutritional needs are not being adequately met. Consider adjusting the diet to aim for 0.5 - 1.5% per week until the BCS is 5/9.";
+            comment.value = "Weight loss below a rate of 0.5 - 2% per week may indicate the current diet plan is not effective enough.";
+        } else if (weeklyPercentWeightLost.value > 2) {
+            comment.value = "Weight loss greater than 0.5 - 2% per week may indicate nutritional needs are not being adequately met.";
         } else {
-            comment.value = "Weight loss is currently within the target rate of 0.5 - 1.5% per week.";
+            comment.value = "Weight loss is within a reasonable target range of 0.5 - 2% per week.";
         }
     }
 
