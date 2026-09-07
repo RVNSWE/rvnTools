@@ -329,7 +329,6 @@ test('checks the total volume per day calculation', () => {
 
 test('checks the food per meal calculation', () => {
     const comp = useTubeFeedCalculator();
-    
     comp.species.value = 'cat';
     
     // Test case 1: species = cat, bodyWeight = -1

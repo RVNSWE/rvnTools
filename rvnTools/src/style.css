@@ -293,6 +293,7 @@ nav a:hover,
   align-content: center;
   text-align: left;
   margin: auto;
+  margin-top: 2em;
   padding: 2em;
   max-width: 100em;
 }

@@ -22,45 +22,44 @@ export function useFluidGainLossCalculator() {
     const comment = ref('')
 
     function calculate() {
-        bodyWeight.value = Number(bodyWeight.value);
-        monitoringDuration.value = Number(monitoringDuration.value);
-        ivFluidIntake.value = Number(ivFluidIntake.value);
-        oralFluidIntake.value = Number(oralFluidIntake.value);
-        otherFluidIntake.value = Number(otherFluidIntake.value);
-        foodWaterPercentage.value = Number(foodWaterPercentage.value);
-        volFoodEaten.value = Number(volFoodEaten.value);
-        urineOutput.value = Number(urineOutput.value);
-        volVomitus.value = Number(volVomitus.value);
-        volDiarrhoea.value = Number(volDiarrhoea.value);
-        otherFluidLoss.value = Number(otherFluidLoss.value);
-
         getWaterFromFood();
         getTotalIntake();
         getTotalOutput();
         getDifferenceMl();
         getDifferencePercent();
         getInOutRatio();
+
+        totalIntake.value = Math.round(totalIntake.value * 10) / 10;
+        totalOutput.value = Math.round(totalOutput.value * 10) / 10;
+        differenceMl.value = Math.round((differenceMl.value) * 100) / 100;
+
+        if (differencePercent.value > 10 && differencePercent.value < 10.1) {
+            differencePercent.value = Math.round((differencePercent.value) * 100) / 100;
+        } else {
+            differencePercent.value = Math.round((differencePercent.value) * 10) / 10;
+        }
+
         generateComment();
     }
 
     function getWaterFromFood() {
-        waterFromFood.value = Math.round(foodWaterPercentage.value / 100 * volFoodEaten.value * 100) / 100;
+        waterFromFood.value = foodWaterPercentage.value / 100 * volFoodEaten.value;
     }
 
     function getTotalIntake() {
-        totalIntake.value = Math.round((ivFluidIntake.value + oralFluidIntake.value + otherFluidIntake.value + waterFromFood.value) / monitoringDuration.value * 10) / 10;
+        totalIntake.value = (ivFluidIntake.value + oralFluidIntake.value + otherFluidIntake.value + waterFromFood.value) / monitoringDuration.value;
     }
 
     function getTotalOutput() {
-        totalOutput.value = Math.round((urineOutput.value + volVomitus.value + volDiarrhoea.value + otherFluidLoss.value) / monitoringDuration.value * 10) / 10;
+        totalOutput.value = (urineOutput.value + volVomitus.value + volDiarrhoea.value + otherFluidLoss.value) / monitoringDuration.value;
     }
 
     function getDifferenceMl() {
-        differenceMl.value = Math.round((totalIntake.value - totalOutput.value) * 100) / 100;
+        differenceMl.value = totalIntake.value - totalOutput.value;
     }
 
     function getDifferencePercent() {
-        differencePercent.value = Math.round((differenceMl.value / totalIntake.value) * 1000) / 10;
+        differencePercent.value = differenceMl.value / totalIntake.value * 100;
     }
 
     function getInOutRatio() {

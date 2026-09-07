@@ -48,7 +48,7 @@ test('calculates total intake correctly', () => {
     calculator.otherFluidIntake.value = 0
     calculator.waterFromFood.value = 0
     calculator.getTotalIntake()
-    expect(calculator.totalIntake.value).toBeCloseTo(10, 2)
+    expect(calculator.totalIntake.value).toBeCloseTo(10, 1)
 
     // Test case 2:
     // bodyWeight = 5
@@ -64,7 +64,7 @@ test('calculates total intake correctly', () => {
     calculator.otherFluidIntake.value = 1
     calculator.waterFromFood.value = 7.7
     calculator.getTotalIntake()
-    expect(calculator.totalIntake.value).toBeCloseTo(11.6, 2)
+    expect(calculator.totalIntake.value).toBeCloseTo(11.6, 1)
 
     // Test case 3:
     // bodyWeight = 10
@@ -80,7 +80,7 @@ test('calculates total intake correctly', () => {
     calculator.otherFluidIntake.value = 0
     calculator.waterFromFood.value = 154
     calculator.getTotalIntake()
-    expect(calculator.totalIntake.value).toBeCloseTo(40.4, 2)
+    expect(calculator.totalIntake.value).toBeCloseTo(40.4, 1)
 })
 
 test('calculates total output correctly', () => {
@@ -116,7 +116,7 @@ test('calculates total output correctly', () => {
     calculator.otherFluidLoss.value = 1
     calculator.monitoringDuration.value = 6
     calculator.getTotalOutput()
-    expect(calculator.totalOutput.value).toBeCloseTo(0.8, 2)
+    expect(calculator.totalOutput.value).toBeCloseTo(0.8, 1)
 
     // Test case 3:
     // bodyWeight = 10
@@ -132,7 +132,7 @@ test('calculates total output correctly', () => {
     calculator.volDiarrhoea.value = 0
     calculator.otherFluidLoss.value = 0
     calculator.getTotalOutput()
-    expect(calculator.totalOutput.value).toBeCloseTo(25, 2)
+    expect(calculator.totalOutput.value).toBeCloseTo(25, 1)
 })
 
 test('calculates difference in ml and percent correctly', () => {
@@ -146,8 +146,8 @@ test('calculates difference in ml and percent correctly', () => {
     calculator.totalOutput.value = 1
     calculator.getDifferenceMl()
     calculator.getDifferencePercent()
-    expect(calculator.differenceMl.value).toBeCloseTo(-0.17, 2)
-    expect(calculator.differencePercent.value).toBeCloseTo(-20.5, 2)
+    expect(calculator.differenceMl.value).toBeCloseTo(-0.17, 1)
+    expect(calculator.differencePercent.value).toBeCloseTo(-20.5, 1)
 
     // Test case 2:
     // totalIntake = 1
@@ -157,8 +157,8 @@ test('calculates difference in ml and percent correctly', () => {
     calculator.totalOutput.value = 0.83
     calculator.getDifferenceMl()
     calculator.getDifferencePercent()
-    expect(calculator.differenceMl.value).toBeCloseTo(0.17, 2)
-    expect(calculator.differencePercent.value).toBeCloseTo(17, 2)
+    expect(calculator.differenceMl.value).toBeCloseTo(0.17, 1)
+    expect(calculator.differencePercent.value).toBeCloseTo(17, 1)
 })
 
 test('calculates in/out ratio correctly', () => {

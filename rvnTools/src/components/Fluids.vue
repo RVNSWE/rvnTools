@@ -17,6 +17,20 @@ const {
 const data = useFluidGainLossCalculator()
 const valid = useValidator()
 
+const userInput = {
+    bodyWeight: ref(''),
+    monitoringDuration: ref(''),
+    ivFluidIntake: ref(''),
+    oralFluidIntake: ref(''),
+    otherFluidIntake: ref(''),
+    foodWaterPercentage: ref(''),
+    volFoodEaten: ref(''),
+    urineOutput: ref(''),
+    volVomitus: ref(''),
+    volDiarrhoea: ref(''),
+    otherFluidLoss: ref('')
+}
+
 const message = {
     bodyWeight: ref(blankMessage),
     monitoringDuration: ref(blankMessage),
@@ -60,57 +74,62 @@ function processData() {
     message.volDiarrhoea.value = blankMessage;
     message.otherFluidLoss.value = blankMessage;
 
-    if (!valid.validateNumber(data.bodyWeight.value, 0.01, 99.99)) {
+    if (!valid.validateNumber(userInput.bodyWeight.value, 0.01, 99.99)) {
         message.bodyWeight.value = errorMessage.bodyWeight.value;
         error.value = true;
     }
 
-    if (!valid.validateNumber(data.monitoringDuration.value, 0.01, 10000)) {
+    if (!valid.validateNumber(userInput.monitoringDuration.value, 0.01, 10000)) {
         message.monitoringDuration.value = errorMessage.monitoringDuration.value;
         error.value = true;
     }
 
-    if (!valid.validateNumber(data.ivFluidIntake.value, 0, 10000)) {
-        message.ivFluidIntake.value = errorMessage.ivFluidIntake.value;
-        error.value = true;
-    }
-
-    if (!valid.validateNumber(data.oralFluidIntake.value, 0, 10000)) {
-        message.oralFluidIntake.value = errorMessage.oralFluidIntake.value;
-        error.value = true;
-    }
-
-    if (!valid.validateNumber(data.otherFluidIntake.value, 0, 10000)) {
-        message.otherFluidIntake.value = errorMessage.otherFluidIntake.value;
-        error.value = true;
-    }
-
-    if (!valid.validateNumber(data.foodWaterPercentage.value, 0, 99.99)) {
+    if (!valid.validateNumber(userInput.foodWaterPercentage.value, 0, 99.99)) {
         message.foodWaterPercentage.value = errorMessage.foodWaterPercentage.value;
         error.value = true;
     }
 
-    if (!valid.validateNumber(data.volFoodEaten.value, 0, 10000)) {
+    if (!valid.validateNumber(userInput.ivFluidIntake.value, 0, 10000)) {
+        message.ivFluidIntake.value = errorMessage.ivFluidIntake.value;
+        error.value = true;
+    }
+
+    if (!valid.validateNumber(userInput.oralFluidIntake.value, 0, 10000)) {
+        message.oralFluidIntake.value = errorMessage.oralFluidIntake.value;
+        error.value = true;
+    }
+
+    if (!valid.validateNumber(userInput.otherFluidIntake.value, 0, 10000)) {
+        message.otherFluidIntake.value = errorMessage.otherFluidIntake.value;
+        error.value = true;
+    }
+
+    if (!valid.validateNumber(userInput.foodWaterPercentage.value, 0, 99.99)) {
+        message.foodWaterPercentage.value = errorMessage.foodWaterPercentage.value;
+        error.value = true;
+    }
+
+    if (!valid.validateNumber(userInput.volFoodEaten.value, 0, 10000)) {
         message.volFoodEaten.value = errorMessage.volFoodEaten.value;
         error.value = true;
     }
 
-    if (!valid.validateNumber(data.urineOutput.value, 0, 10000)) {
+    if (!valid.validateNumber(userInput.urineOutput.value, 0, 10000)) {
         message.urineOutput.value = errorMessage.urineOutput.value;
         error.value = true;
     }
 
-    if (!valid.validateNumber(data.volVomitus.value, 0, 10000)) {
+    if (!valid.validateNumber(userInput.volVomitus.value, 0, 10000)) {
         message.volVomitus.value = errorMessage.volVomitus.value;
         error.value = true;
     }
 
-    if (!valid.validateNumber(data.volDiarrhoea.value, 0, 10000)) {
+    if (!valid.validateNumber(userInput.volDiarrhoea.value, 0, 10000)) {
         message.volDiarrhoea.value = errorMessage.volDiarrhoea.value;
         error.value = true;
     }
 
-    if (!valid.validateNumber(data.otherFluidLoss.value, 0, 10000)) {
+    if (!valid.validateNumber(userInput.otherFluidLoss.value, 0, 10000)) {
         message.otherFluidLoss.value = errorMessage.otherFluidLoss.value;
         error.value = true;
     }
@@ -118,6 +137,17 @@ function processData() {
 
     if (error.value == false) {
         addressErrorsMessage.value = blankMessage;
+        data.bodyWeight.value = Number(userInput.bodyWeight.value);
+        data.monitoringDuration.value = Number(userInput.monitoringDuration.value);
+        data.ivFluidIntake.value = Number(userInput.ivFluidIntake.value);
+        data.oralFluidIntake.value = Number(userInput.oralFluidIntake.value);
+        data.otherFluidIntake.value = Number(userInput.otherFluidIntake.value);
+        data.foodWaterPercentage.value = Number(userInput.foodWaterPercentage.value);
+        data.volFoodEaten.value = Number(userInput.volFoodEaten.value);
+        data.urineOutput.value = Number(userInput.urineOutput.value);
+        data.volVomitus.value = Number(userInput.volVomitus.value);
+        data.volDiarrhoea.value = Number(userInput.volDiarrhoea.value);
+        data.otherFluidLoss.value = Number(userInput.otherFluidLoss.value);
         data.calculate(); // perform the calculations
         calculated.value = true;
     }
@@ -129,17 +159,17 @@ function processData() {
 }
 
 function reset() {
-    data.bodyWeight.value = 0;
-    data.monitoringDuration.value = 0;
-    data.ivFluidIntake.value = 0;
-    data.oralFluidIntake.value = 0;
-    data.otherFluidIntake.value = 0;
-    data.foodWaterPercentage.value = 0;
-    data.volFoodEaten.value = 0;
-    data.urineOutput.value = 0;
-    data.volVomitus.value = 0;
-    data.volDiarrhoea.value = 0;
-    data.otherFluidLoss.value = 0;
+    userInput.bodyWeight.value = '';
+    userInput.monitoringDuration.value = '';
+    userInput.ivFluidIntake.value = '';
+    userInput.oralFluidIntake.value = '';
+    userInput.otherFluidIntake.value = '';
+    userInput.foodWaterPercentage.value = '';
+    userInput.volFoodEaten.value = '';
+    userInput.urineOutput.value = '';
+    userInput.volVomitus.value = '';
+    userInput.volDiarrhoea.value = '';
+    userInput.otherFluidLoss.value = '';
     calculated.value = false;
 }
 </script>
@@ -156,19 +186,19 @@ function reset() {
 
                 <div class="flex-item">
                     <label for="bodyWeight">Patient body weight (kg):</label>
-                    <input type="decimal" id="bodyWeight" v-model.decimal="data.bodyWeight.value" />
+                    <input type="decimal" id="bodyWeight" v-model.decimal="userInput.bodyWeight.value" />
                     <p class="error">{{ message.bodyWeight.value }}</p>
                 </div>
 
                 <div class="flex-item">
                     <label for="monitoringDuration">Monitoring duration (hours):</label>
-                    <input type="decimal" id="monitoringDuration" v-model.decimal="data.monitoringDuration.value" />
+                    <input type="decimal" id="monitoringDuration" v-model.decimal="userInput.monitoringDuration.value" />
                     <p class="error">{{ message.monitoringDuration.value }}</p>
                 </div>
 
                 <div class="flex-item">
                     <label for="foodWaterPercentage">Diet water content (%):</label>
-                    <input type="decimal" id="foodWaterPercentage" v-model.decimal="data.foodWaterPercentage.value" />
+                    <input type="decimal" id="foodWaterPercentage" v-model.decimal="userInput.foodWaterPercentage.value" />
                     <p class="error">{{ message.foodWaterPercentage.value }}</p>
                 </div>
             </div>
@@ -183,25 +213,25 @@ function reset() {
             <div class="tool-container">
                 <div class="flex-item">
                     <label for="ivFluidIntake">Total intake from IVFT (ml):</label>
-                    <input type="decimal" id="ivFluidIntake" v-model.decimal="data.ivFluidIntake.value" />
+                    <input type="decimal" id="ivFluidIntake" v-model.decimal="userInput.ivFluidIntake.value" />
                     <p class="error">{{ message.ivFluidIntake.value }}</p>
                 </div>
 
                 <div class="flex-item">
                     <label for="oralFluidIntake">Oral water (ml):</label>
-                    <input type="decimal" id="oralFluidIntake" v-model.decimal="data.oralFluidIntake.value" />
+                    <input type="decimal" id="oralFluidIntake" v-model.decimal="userInput.oralFluidIntake.value" />
                     <p class="error">{{ message.oralFluidIntake.value }}</p>
                 </div>
 
                 <div class="flex-item">
                     <label for="volFoodEaten">Volume of food eaten (g):</label>
-                    <input type="decimal" id="volFoodEaten" v-model.decimal="data.volFoodEaten.value" />
+                    <input type="decimal" id="volFoodEaten" v-model.decimal="userInput.volFoodEaten.value" />
                     <p class="error">{{ message.volFoodEaten.value }}</p>
                 </div>
 
                 <div class="flex-item">
                     <label for="otherFluidIntake">Fluid intake from other sources (eg. flush, CRIs etc.):</label>
-                    <input type="decimal" id="otherFluidIntake" v-model.decimal="data.otherFluidIntake.value" />
+                    <input type="decimal" id="otherFluidIntake" v-model.decimal="userInput.otherFluidIntake.value" />
                     <p class="error">{{ message.otherFluidIntake.value }}</p>
                 </div>
             </div>
@@ -215,22 +245,22 @@ function reset() {
             <div class="tool-container">
                 <div class="flex-item">
                     <label for="urineOutput">Urine (ml):</label>
-                    <input type="decimal" id="urineOutput" v-model.decimal="data.urineOutput.value" />
+                    <input type="decimal" id="urineOutput" v-model.decimal="userInput.urineOutput.value" />
                     <p class="error">{{ message.urineOutput.value }}</p>
                 </div>
                 <div class="flex-item">
                     <label for="volVomitus">Vomit (ml):</label>
-                    <input type="decimal" id="volVomitus" v-model.decimal="data.volVomitus.value" />
+                    <input type="decimal" id="volVomitus" v-model.decimal="userInput.volVomitus.value" />
                     <p class="error">{{ message.volVomitus.value }}</p>
                 </div>
                 <div class="flex-item">
                     <label for="volDiarrhoea">Diarrhoea (ml):</label>
-                    <input type="decimal" id="volDiarrhoea" v-model.decimal="data.volDiarrhoea.value" />
+                    <input type="decimal" id="volDiarrhoea" v-model.decimal="userInput.volDiarrhoea.value" />
                     <p class="error">{{ message.volDiarrhoea.value }}</p>
                 </div>
                 <div class="flex-item">
                     <label for="otherFluidLoss">Other losses (ml) (eg. bleeding, hypersalivation etc.):</label>
-                    <input type="decimal" id="otherFluidLoss" v-model.decimal="data.otherFluidLoss.value" />
+                    <input type="decimal" id="otherFluidLoss" v-model.decimal="userInput.otherFluidLoss.value" />
                     <p class="error">{{ message.otherFluidLoss.value }}</p>
                 </div>
             </div>

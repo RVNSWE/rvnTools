@@ -20,8 +20,9 @@ export function useTubeFeedCalculator() {
     const mealHalfTime = ref(0)
     const midPoint = ref(0)
     const startTime = ref(0)
+    const diluted = ref(false)
 
-    const days = ref(0)
+    const days = ref(3)
     const day = ref(0)
     const species = ref('')
     const bodyWeight = ref(0)
@@ -30,14 +31,17 @@ export function useTubeFeedCalculator() {
     const dietNetWeight = ref(0)
     const waterPercentage = ref(0)
     const flushVol = ref(0)
-    const diluted = ref(false)
+    const dilutedDropdown = ref('')
 
     function calculate() {
-        days.value = Number(days.value);
-        bodyWeight.value = Number(bodyWeight.value);
-        kcalPerG.value = Number(kcalPerG.value);
-        dietNetWeight.value = Number(dietNetWeight.value);
-        waterPercentage.value = Number(waterPercentage.value);
+        switch(dilutedDropdown.value) {
+            case 'diluted':
+                diluted.value = true;
+                break;
+            case 'separate':
+                diluted.value = false;
+                break;
+        }
 
         getFlushVol(); // set the volume of flush to use depending on body weight
         getMaxVolPerMeal(); // maximum volume per meal based on body weight
@@ -336,6 +340,7 @@ export function useTubeFeedCalculator() {
         dietNetWeight,
         waterPercentage,
         flushVol,
+        dilutedDropdown,
         diluted,
         maxVolPerMeal,
         rer,
