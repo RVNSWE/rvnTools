@@ -68,11 +68,11 @@ export function useFluidGainLossCalculator() {
 
     function generateComment() {
         if (differencePercent.value < -10) {
-            comment.value = 'Possible deficit - consider increasing intake or investigating causes of fluid loss.';
+            comment.value = 'Possible deficit - output exceeds intake by more than 10%';
         } else if (differencePercent.value > 10) {
-            comment.value = 'Possible surplus - consider reducing intake or investigating causes of fluid retention.';
+            comment.value = 'Possible surplus - intake exceeds output by more than 10%';
         } else {
-            comment.value = 'Fluid balance is within acceptable limits.';
+            comment.value = 'Intake matches output within a 10% margin';
         }
     }
 

@@ -25,9 +25,8 @@
 
             <p>
                 As with all tools, of course, responsibility for checking and verifying anything you choose to
-                use for real patients rests entirely with you. Not only is that always the case no matter the
-                tool, from abacus to AI, but no veterinary surgeon has employed or directed me to create any of
-                this, which makes me but a humble lay person.
+                use for real patients rests entirely with you. No veterinary surgeon has employed or directed me
+                to create any of this, which makes me but a humble lay person.
             </p>
         </div>
 
@@ -60,7 +59,7 @@
             </p>
 
             <p>
-                - <em>Kat Town BSc(Hons) NCert(Surg) RVN MBCS</em>
+                <em>Kat Town BSc(Hons) NCert(Surg) RVN MBCS</em>
             </p>
         </div>
     </div>

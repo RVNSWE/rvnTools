@@ -1,8 +1,8 @@
 <script setup lang="ts">
 import { ref } from 'vue'
-import { useTubeFeedCalculator } from '../composables/useTubeFeedCalculator'
 import { useValidator } from '../composables/useValidator'
 import { useState } from '../composables/useState'
+import { useTubeFeedCalculator } from '../composables/useTubeFeedCalculator'
 
 let calculatedVolumes = new Array()
 const {
@@ -157,10 +157,11 @@ function foodContainerText(containersPerDay: number) {
 
     <div v-if="!calculated">
         <h1>Generate Tube Feeding Plan</h1>
-        <br />
+
         <form>
-            <h2>Patient</h2>
-            <div class="tool-container">
+            <fieldset class="tool-container">
+                <legend>Patient</legend>
+
                 <div class="flex-item">
                     <label for="species">Species:</label>
                     <select id="species" v-model="userInput.species.value">
@@ -176,11 +177,11 @@ function foodContainerText(containersPerDay: number) {
                     <input type="decimal" id="bodyWeight" v-model="userInput.bodyWeight.value" />
                     <p class="error">{{ message.bodyWeight.value }}</p>
                 </div>
-            </div>
+            </fieldset>
 
-            <h2>Diet</h2>
+            <fieldset class="tool-container">
+                <legend>Diet</legend>
 
-            <div class="tool-container">
                 <div class="flex-item">
                     <label for="dietName">Name:</label>
                     <input type="text" minlength="0" maxlength="30" id="dietName"
@@ -205,13 +206,14 @@ function foodContainerText(containersPerDay: number) {
                     <input type="decimal" id="waterPercentage" v-model="userInput.waterPercentage.value" />
                     <p class="error">{{ message.waterPercentage.value }}</p>
                 </div>
-            </div>
+            </fieldset>
 
-            <h2>Feeding Plan</h2>
+            <fieldset class="tool-container">
+                <legend>Feeding Plan</legend>
 
-            <div class="tool-container">
                 <div class="flex-item">
-                    <label for="days">Number of days to increase food intake over (enter '1' if starting at full RER):</label>
+                    <label for="days">Number of days to increase food intake over (enter '1' if starting at full
+                        RER):</label>
                     <input type="decimal" id="days" v-model="userInput.days.value" />
                     <p class="error">{{ message.days.value }}</p>
                 </div>
@@ -225,7 +227,7 @@ function foodContainerText(containersPerDay: number) {
                     </select>
                     <p class="error">{{ message.dilutedDropdown.value }}</p>
                 </div>
-            </div>
+            </fieldset>
 
             <div class="shake-container" :class="{ shake: shakeText }">
                 <p class="error">{{ addressErrorsMessage }}</p>
@@ -278,13 +280,14 @@ function foodContainerText(containersPerDay: number) {
                 <li><strong><u>Day {{ meal.day }}:</u></strong></li>
                 <div v-if="meal.diluted.value">
                     <li>Diluted volume to administer per meal: <strong>{{ meal.foodVolPerMeal }} ml</strong></li>
-                    <li v-if="meal.dilutionRate.value > 0">Food dilution rate: <strong>{{ meal.dilutionRate }} ml of water
-                        per 1 gram of food</strong></li>
+                    <li v-if="meal.dilutionRate.value > 0">Food dilution rate: <strong>{{ meal.dilutionRate }} ml of
+                            water
+                            per 1 gram of food</strong></li>
                 </div>
                 <div v-else>
                     <li>Food per meal: <strong>{{ meal.foodVolPerMeal }} ml</strong></li>
                     <li v-if="meal.waterVolPerMeal.value > 0">Additional water per meal: <strong>{{ meal.waterVolPerMeal
-                    }}
+                            }}
                             ml</strong></li>
                 </div>
                 <li>Meals per day: <strong>{{ meal.mealsPerDay }}</strong></li>

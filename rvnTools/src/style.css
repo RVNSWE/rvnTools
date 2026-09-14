@@ -3,17 +3,10 @@
     --text-h: #f3f4f6;
     --text-e: #fd6b7f;
     --bg: #141414;
-    --bg-s: #007a7a;
     --bg-a: #304e4d;
-    --bg-s-border: #007a7a;
+    --border: #007a7a;
+    --border-grey: #4c4d4d;
     --button-h: #00b395;
-    --border: #1e3e47;
-    --accent: #84fcca;
-    --accent-bg: rgba(192, 132, 252, 0.15);
-    --accent-border: rgba(132, 252, 172, 0.5);
-    --social-bg: rgba(47, 48, 58, 0.5);
-    --shadow:
-      rgba(0, 0, 0, 0.4) 0 10px 15px -3px, rgba(0, 0, 0, 0.25) 0 4px 6px -2px;
 
   --sans: system-ui, Calibri, Verdana, Geneva, Tahoma, sans-serif;
   --heading: system-ui, Calibri, Verdana, Geneva, Tahoma, sans-serif;
@@ -43,17 +36,10 @@
     --text-h: #f3f4f6;
     --text-e: #fd6b7f;
     --bg: #141414;
-    --bg-s: #007a7a;
     --bg-a: #304e4d;
-    --bg-s-border: #007a7a;
+    --border: #007a7a;
+    --border-grey: #4c4d4d;
     --button-h: #00b395;
-    --border: #1e3e47;
-    --accent: #84fcca;
-    --accent-bg: rgba(192, 132, 252, 0.15);
-    --accent-border: rgba(132, 252, 172, 0.5);
-    --social-bg: rgba(47, 48, 58, 0.5);
-    --shadow:
-      rgba(0, 0, 0, 0.4) 0 10px 15px -3px, rgba(0, 0, 0, 0.25) 0 4px 6px -2px;
   }
 
   #social .button-icon {
@@ -80,7 +66,7 @@ h3 {
 }
 
 h1 {
-  font-size: 42px;
+  font-size: 50px;
   margin: 1.5em 0 0;
 
   @media (max-width: 1024px) {
@@ -90,11 +76,11 @@ h1 {
 }
 
 h2 {
-  font-size: 32px;
+  font-size: 30px;
   margin: 0.5em 0 0.5em;
 
   @media (max-width: 1024px) {
-    font-size: 28px;
+    font-size: 24px;
   }
 }
 
@@ -116,6 +102,28 @@ ol {
   font-size: 20px;
 }
 
+form {
+  margin: 2em;
+}
+
+fieldset {
+  border-color: var(--border-grey);
+}
+
+legend {
+  margin: auto;
+  margin-top: 1em;
+  padding-left: 1em;
+  padding-right: 1em;
+  font-size: 32px;
+}
+
+input,
+select {
+  margin: 0.5em;
+  padding: 0.5em;
+}
+
 label {
   margin-right: 16px;
 }
@@ -126,7 +134,7 @@ a {
 }
 
 a :hover {
-  background-color: var(--bg-s);
+  background-color: var(--border);
 }
 
 ul {
@@ -145,7 +153,7 @@ ul {
 section {
   box-sizing: border-box;
   border-radius: 25px;
-  border: 4px solid var(--bg-s-border);
+  border: 4px solid var(--border);
   height: 15em;
   width: 18rem;
   margin: 0.5rem;
@@ -160,7 +168,7 @@ section {
 }
 
 hr {
-  color: var(--bg-s-border);
+  color: var(--border-grey);
   margin-top: 2em;
 }
 
@@ -178,7 +186,7 @@ button {
   width: 150px;
   font-size: 20px;
   color: var(--text-h);
-  background-color: var(--bg-s-border);
+  background-color: var(--border);
   font-family: inherit;
   margin: 1em;
   margin-bottom: 2em;
@@ -188,20 +196,11 @@ button:hover {
   background-color: var(--button-h);
 }
 
-form {
-  margin: 2em;
-}
-
-input,
-select {
-  margin: 0.5em;
-}
-
 nav {
   box-sizing: border-box;
   top: 0;
   width: 100%;
-  border-bottom: 1px solid var(--bg-s-border);
+  border-bottom: 1px solid var(--border);
   background-color: var(--bg);
   overflow: hidden;
   display: flex;
@@ -213,7 +212,7 @@ nav {
   @media screen and (max-width: 230px) {
     flex-direction: column;
     width: min-content;
-    border-right: 1px solid var(--bg-s-border);
+    border-right: 1px solid var(--border);
   }
 }
 
@@ -234,7 +233,7 @@ nav a {
 
 nav a:hover,
 .dropdown:hover .dropdownbtn {
-  background-color: var(--bg-s);
+  background-color: var(--border);
 }
 
 .dropdown {
@@ -263,7 +262,7 @@ nav a:hover,
   display: none;
   position: absolute;
   z-index: 1;
-  border: var(--bg-s-border);
+  border: var(--border);
   border-style: solid;
   border-width: 1px;
   line-height: 100%;
@@ -283,7 +282,7 @@ nav a:hover,
 .text-container {
   box-sizing: border-box;
   border-radius: 25px;
-  border: 4px solid var(--bg-s-border);
+  border: 4px solid var(--border);
   display: flex;
   background-color: var(--bg-a);
   flex-direction: column;
@@ -319,6 +318,7 @@ nav a:hover,
   align-content: center;
   align-items: center;
   gap: 8px;
+  margin: auto;
 }
 
 .flex-item {
@@ -354,18 +354,15 @@ nav a:hover,
   90% {
     transform: translate(-1px, 0);
   }
-
   20%,
   80% {
     transform: translate(2px, 0);
   }
-
   30%,
   50%,
   70% {
     transform: translate(-4px, 0);
   }
-
   40%,
   60% {
     transform: translate(4px, 0);

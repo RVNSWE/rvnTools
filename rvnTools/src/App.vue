@@ -7,7 +7,7 @@ import WeightClinics from './components/WeightClinics.vue'
 import Fluids from './components/Fluids.vue'
 import About from './components/About.vue'
 
-const routes = {
+const routes: Record<string, any> = {
     '/': Home,
     '/tube-feeding': TubeFeeding,
     '/weight-clinics': WeightClinics,
@@ -21,9 +21,8 @@ window.addEventListener('hashchange', () => {
     currentPath.value = window.location.hash
 })
 
-// this does work, TypeScript just doesn't like it
 const currentView = computed(() => {
-    return routes[currentPath.value.slice(1) || '/'] || NotFound
+    return routes[currentPath.value.slice(1) || '/'] ?? NotFound
 })
 </script>
 

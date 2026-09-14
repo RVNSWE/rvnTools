@@ -13,7 +13,6 @@ export function useWeightClinicCalculator() {
     const nextTarget = ref(0)
     const endTarget = ref(0)
     const bcsModifier = ref(1)
-    const comment = ref('')
 
     function calculate() {
         currentBodyWeight.value = Number(currentBodyWeight.value);
@@ -28,7 +27,6 @@ export function useWeightClinicCalculator() {
         setWeeklyPercentWeightLost();
         setEndTarget();
         setNextTarget();
-        generateComment();
     }
 
     // Set the weight modifier depending on the patient's BCS
@@ -103,18 +101,6 @@ export function useWeightClinicCalculator() {
         }
     }
 
-    function generateComment() {
-        if (weeklyPercentWeightLost.value < 0) {
-            comment.value = "The patient's body weight has increased. Check whether the current and previous body weights were entered correctly.";
-        } else if (weeklyPercentWeightLost.value < 0.5) {
-            comment.value = "Weight loss below a rate of 0.5 - 2% per week may indicate the current diet plan is not effective enough.";
-        } else if (weeklyPercentWeightLost.value > 2) {
-            comment.value = "Weight loss greater than 0.5 - 2% per week may indicate nutritional needs are not being adequately met.";
-        } else {
-            comment.value = "Weight loss is within a reasonable target range of 0.5 - 2% per week.";
-        }
-    }
-
     return {
         currentBodyWeight,
         lastBodyWeight,
@@ -127,7 +113,6 @@ export function useWeightClinicCalculator() {
         bcsModifier,
         weightLost,
         percentWeightLost,
-        comment,
         calculate,
         setBcsModifier,
         setWeightLost,

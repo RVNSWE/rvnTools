@@ -38,7 +38,7 @@ const errorMessage = {
     currentBodyWeight: ref('Please enter a number (eg. 10.5) between 0 and 100'),
     lastBodyWeight: ref('Please enter a number (eg. 11.5) between 0 and 100'),
     lastBodyWeightInvalid: ref('Last body weight must be less than current body weight'),
-    bcs: ref('Please enter a number from 1 to 9'),
+    bcs: ref('Please enter a number from 6 to 9'),
     weeksSinceLastWeighed: ref('Please enter a number between 0 and 52'),
     weeksUntilNextWeighed: ref('Please enter a number between 0 and 52')
 }
@@ -61,13 +61,12 @@ function processData() {
     if (!valid.validateNumber(userInput.lastBodyWeight.value, 0.01, 99.99)) {
         message.lastBodyWeight.value = errorMessage.lastBodyWeight.value;
         error.value = true;
-    }
-    if (userInput.lastBodyWeight.value <= userInput.currentBodyWeight.value) {
+    } else if (userInput.lastBodyWeight.value <= userInput.currentBodyWeight.value) {
         message.lastBodyWeightInvalid.value = errorMessage.lastBodyWeightInvalid.value;
         error.value = true;
     }
 
-    if (!valid.validateNumber(userInput.bcs.value, 1, 9)) {
+    if (!valid.validateNumber(userInput.bcs.value, 6, 9)) {
         message.bcs.value = errorMessage.bcs.value;
         error.value = true;
     }
@@ -120,6 +119,10 @@ function reset() {
             Estimates an overweight patient's ideal body weight, a reasonable target for the next weight
             check, and the percentage weight loss per week since last time.
         </p>
+        <p>
+            <em><abbr title="Muscle Condition Score">MCS</abbr> isn't currently factored into the calculations, but
+            I'm looking into changing this as I think it's an important consideration, especially for older pets.</em>
+        </p>
         <form>
             <div class="tool-container">
 
@@ -133,10 +136,11 @@ function reset() {
                     <label for="lastBodyWeight">Last body weight (kg):</label>
                     <input type="decimal" id="lastBodyWeight" v-model.decimal="userInput.lastBodyWeight.value" />
                     <p class="error">{{ message.lastBodyWeight.value }}</p>
+                    <p class="error">{{ message.lastBodyWeightInvalid.value }}</p>
                 </div>
 
                 <div class="flex-item">
-                    <label for="bcs">Body Condition Score (1-9):</label>
+                    <label for="bcs"><abbr title="Body Condition Score">BCS</abbr> (1 to 9):</label>
                     <input type="decimal" id="bcs" v-model.decimal="userInput.bcs.value" />
                     <p class="error">{{ message.bcs.value }}</p>
                 </div>
@@ -168,10 +172,11 @@ function reset() {
         <h1>Weight Management Analysis</h1>
 
         <p>
-            The patient weighs <strong>{{ data.currentBodyWeight }}</strong> kg, has a
-            BCS of <strong>{{ data.bcs }}</strong>/9, was last weighed
-            <strong>{{ data.weeksSinceLastWeighed }}</strong> weeks ago at
-            <strong>{{ data.lastBodyWeight }}</strong> kg, and is next due a weight check in
+            Patient is <strong>{{ data.currentBodyWeight }}</strong> kg today,
+            with <abbr title="Body Condition Score">BCS</abbr> <strong>{{ data.bcs }}</strong> out of 9.
+            Weighed <strong>{{ data.lastBodyWeight }}</strong>
+            kg <strong>{{ data.weeksSinceLastWeighed }}</strong> weeks ago.
+            Next weight check due in
             <strong>{{ data.weeksUntilNextWeighed }}</strong> weeks.
         </p>
         <p>
@@ -183,10 +188,12 @@ function reset() {
             <ul>
                 <li>Ideal body weight: <strong>{{ data.endTarget }} kg</strong></li>
                 <li>Target for next weight check: <strong>{{ data.nextTarget }} kg</strong></li>
-                <li>Weekly % weight loss since last check: <strong>{{ data.weeklyPercentWeightLost
-                        }}%</strong></li>
+                <br />
+                <li>
+                    Weekly % weight loss since last check:
+                    <strong>{{ data.weeklyPercentWeightLost }}%</strong>
+                </li>
             </ul>
-            <p>{{ data.comment }}</p>
         </div>
 
         <button @click="reset()">Reset</button>

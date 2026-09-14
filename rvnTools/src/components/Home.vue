@@ -2,11 +2,12 @@
 </script>
 
 <template>
-    <h1>Veterinary Patient Care Tools</h1>
+    <headergroup>
+        <h1>Veterinary Patient Care Tools</h1>
+        <h2>A collection of digital tools for busy RVNs</h2>
+    </headergroup>
     <br />
-    <p>
-         A collection of digital tools for busy RVNs.
-    </p>
+
     <div class="centred-container">
         <a href="#/tube-feeding">
             <section class="centred-container">

@@ -179,10 +179,9 @@ function reset() {
 
     <div v-if="!calculated">
         <h1>Estimate Fluid Balance</h1>
-        <br />
         <form>
-            <h2>General Information</h2>
-            <div class="tool-container">
+            <fieldset class="tool-container">
+                <legend>General Information</legend>
 
                 <div class="flex-item">
                     <label for="bodyWeight">Patient body weight (kg):</label>
@@ -192,25 +191,28 @@ function reset() {
 
                 <div class="flex-item">
                     <label for="monitoringDuration">Monitoring duration (hours):</label>
-                    <input type="decimal" id="monitoringDuration" v-model.decimal="userInput.monitoringDuration.value" />
+                    <input type="decimal" id="monitoringDuration"
+                        v-model.decimal="userInput.monitoringDuration.value" />
                     <p class="error">{{ message.monitoringDuration.value }}</p>
                 </div>
 
                 <div class="flex-item">
                     <label for="foodWaterPercentage">Diet water content (%):</label>
-                    <input type="decimal" id="foodWaterPercentage" v-model.decimal="userInput.foodWaterPercentage.value" />
+                    <input type="decimal" id="foodWaterPercentage"
+                        v-model.decimal="userInput.foodWaterPercentage.value" />
                     <p class="error">{{ message.foodWaterPercentage.value }}</p>
                 </div>
-            </div>
+            </fieldset>
 
-            <h2>Fluid Intake</h2>
-            <p>
-                Please enter the total volume of fluids administered over the monitoring
-                period. This includes IV fluids, oral fluids, and any other sources of
-                fluid intake (eg. flushes, CRIs etc.). Please also enter the total volume
-                of food eaten over the monitoring period.
-            </p>
-            <div class="tool-container">
+            <fieldset class="tool-container">
+                <legend>Fluid Intake</legend>
+                <p>
+                    Please enter the total volume of fluids administered over the monitoring
+                    period. This includes IV fluids, oral fluids, and any other sources of
+                    fluid intake (eg. flushes, CRIs etc.). Please also enter the total volume
+                    of food eaten over the monitoring period.
+                </p>
+
                 <div class="flex-item">
                     <label for="ivFluidIntake">Total intake from IVFT (ml):</label>
                     <input type="decimal" id="ivFluidIntake" v-model.decimal="userInput.ivFluidIntake.value" />
@@ -234,15 +236,16 @@ function reset() {
                     <input type="decimal" id="otherFluidIntake" v-model.decimal="userInput.otherFluidIntake.value" />
                     <p class="error">{{ message.otherFluidIntake.value }}</p>
                 </div>
-            </div>
+            </fieldset>
 
-            <h2>Fluid Output</h2>
-            <p>
-                Please enter the total volume of fluids lost over the monitoring period.
-                This includes urine output, vomitus, diarrhoea, and any other sources of
-                fluid loss (eg. bleeding, hypersalivation etc.).
-            </p>
-            <div class="tool-container">
+            <fieldset class="tool-container">
+                <legend>Fluid Output</legend>
+                <p>
+                    Please enter the total volume of fluids lost over the monitoring period.
+                    This includes urine output, vomitus, diarrhoea, and any other sources of
+                    fluid loss (eg. bleeding, hypersalivation etc.).
+                </p>
+
                 <div class="flex-item">
                     <label for="urineOutput">Urine (ml):</label>
                     <input type="decimal" id="urineOutput" v-model.decimal="userInput.urineOutput.value" />
@@ -263,7 +266,7 @@ function reset() {
                     <input type="decimal" id="otherFluidLoss" v-model.decimal="userInput.otherFluidLoss.value" />
                     <p class="error">{{ message.otherFluidLoss.value }}</p>
                 </div>
-            </div>
+            </fieldset>
 
             <div class="shake-container" :class="{ shake: shakeText }">
                 <p class="error">{{ addressErrorsMessage }}</p>
