@@ -6,7 +6,10 @@
         <h1>Veterinary Patient Care Tools</h1>
         <h2>A collection of digital tools for busy RVNs</h2>
     </headergroup>
-    <br />
+    
+    <p>
+        Because nobody was driven to join this profession by their love of mathematics.
+    </p>
 
     <div class="centred-container">
         <a href="#/tube-feeding">
