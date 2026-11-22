@@ -2,20 +2,15 @@
 </script>
 
 <template>
-    <headergroup>
-        <h1>Veterinary Patient Care Tools</h1>
-        <h2>A collection of digital tools for busy RVNs</h2>
-    </headergroup>
-    
-    <p>
-        Because nobody was driven to join this profession by their love of mathematics.
-    </p>
+    <h1>Veterinary Patient Care Tools</h1>
+    <h2>Digital solutions for busy RVNs</h2>
+    <br />
 
     <div class="centred-container">
         <a href="#/tube-feeding">
             <section class="centred-container">
                 <h3>Tube Feeding</h3>
-                <p>Generates a nutrition and fluid plan, complete with feeding schedule and basic
+                <p>Calculates a nutrition and fluid plan, and generates a feeding schedule and basic
                     information handout.</p>
             </section>
         </a>
@@ -28,9 +23,9 @@
         </a>
         <a href="#/fluids">
             <section class="centred-container">
-                <h3>Fluid Ins and Outs</h3>
-                <p>Evaluates fluid intake and output, taking into account metabolic needs and
-                    hydration status.</p>
+                <h3>Fluid Balance</h3>
+                <p>Calculates and displays a patient's fluid intake to output ratio and the
+                    % difference between intake and output.</p>
             </section>
         </a>
     </div>

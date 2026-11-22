@@ -272,6 +272,7 @@ function foodContainerText(containersPerDay: number) {
         <div class="text-container">
             <h2>Tube Feeding Instructions</h2>
             <ul>
+                <br />
                 <li>Diet name: <strong>{{ calculatedVolumes[0].dietName }}</strong></li>
                 <li>Flush volume: <strong>{{ calculatedVolumes[0].flushVol }} ml</strong></li>
                 <br />
@@ -313,10 +314,8 @@ function foodContainerText(containersPerDay: number) {
                 opportunity to eat unassisted. If it has all been eaten by the time of their next scheduled feed,
                 offer a fresh bowl of food instead of tube feeding.
             </p>
-            <br />
 
             <h2>Preparing the syringes</h2>
-
             <p>
                 Prepare two syringes of tap water to flush the tube with before and after feeding. If your pet has
                 been offered food and eaten some but not all of it, draw the rest of it up into a syringe (or
@@ -339,42 +338,37 @@ function foodContainerText(containersPerDay: number) {
                 reach body temperature. <strong>DO NOT MICROWAVE</strong>, as this can create pockets of
                 hot liquid that may scald your pet.
             </p>
-            <br />
 
             <h2>Administering feeds</h2>
-
             <ol>
                 <li>
-                    <p>Pinch the feeding tube to prevent food from leaking out or air from being sucked in
-                        when you remove the cap. Attach an empty syringe to the feeding tube port, stop
-                        pinching, and gently draw back on the plunger. You should feel some resistance,
-                        and the plunger should return to its starting position when you let go of it.
-                        <strong>If this does not happen, it may mean the tube has become displaced. STOP
-                            immediately, and contact the clinic for advice.</strong>
-                    </p>
+                    Pinch the feeding tube to prevent food from leaking out or air from being sucked in
+                    when you remove the cap. Attach an empty syringe to the feeding tube port, stop
+                    pinching, and gently draw back on the plunger. You should feel some resistance,
+                    and the plunger should return to its starting position when you let go of it.
+                    <strong>If this does not happen, it may mean the tube has become displaced. STOP
+                    immediately, and contact the clinic for advice.</strong>
                 </li>
                 <li>
-                    <p><strong>Slowly</strong> flush the feeding tube with water before administering any
-                        food. <strong>If your pet starts coughing, gagging, retching, or appearing
-                            uncomfortable while flushing, STOP immediately and contact the clinic for
-                            advice.</strong>
-                    </p>
+                    <strong>Slowly</strong> flush the feeding tube with water before administering any
+                    food. <strong>If your pet starts coughing, gagging, retching, or appearing
+                    uncomfortable while flushing, STOP immediately and contact the clinic for
+                    advice.</strong>
                 </li>
                 <li>
-                    <p>Slowly administer the prepared volume of food through the tube. You may notice your pet
-                        swallowing as you do this. This is normal, as the food is being administered into the
-                        oesophagus rather than directly into the stomach. If they regurgitate, slow down even
-                        more. <strong>If regurgitation continues, stop feeding and contact the clinic for
-                            advice.</strong>
-                    </p>
+                    Slowly administer the prepared volume of food through the tube. You may notice your pet
+                    swallowing as you do this. This is normal, as the food is being administered into the
+                    oesophagus rather than directly into the stomach. If they regurgitate, slow down even
+                    more. <strong>If regurgitation continues, stop feeding and contact the clinic for
+                    advice.</strong>
                 </li>
                 <li>
-                    <p>Slowly flush the tube with water again to clear any residual food.</p>
+                    Slowly flush the tube with water again to clear any residual food.
                 </li>
                 <li>
-                    <p>Place the cap back on the feeding tube and wipe away any food from the outside of the tube
-                        with a clean cloth. Ensure the outside of the tube is dry before tucking it away again.
-                        Rinse the used syringes with water to clean them ready for the next feed.</p>
+                    Place the cap back on the feeding tube and wipe away any food from the outside of the tube
+                    with a clean cloth. Ensure the outside of the tube is dry before tucking it away again.
+                    Rinse the used syringes with water to clean them ready for the next feed.
                 </li>
             </ol>
         </div>

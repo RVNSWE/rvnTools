@@ -1,6 +1,7 @@
 :root {
     --text: #c7c7c7;
     --text-h: #f3f4f6;
+    --text-f: #7e7e7e;
     --text-e: #fd6b7f;
     --bg: #141414;
     --bg-a: #304e4d;
@@ -34,6 +35,8 @@
   :root {
     --text: #c7c7c7;
     --text-h: #f3f4f6;
+    --text-f: #7e7e7e;
+    --text-b: #ffffff;
     --text-e: #fd6b7f;
     --bg: #141414;
     --bg-a: #304e4d;
@@ -61,8 +64,8 @@ h2,
 h3 {
   font-family: var(--heading);
   font-weight: 500;
-  color: var(--text-h);
   line-height: 150%;
+  color: var(--text-h);
 }
 
 h1 {
@@ -77,8 +80,7 @@ h1 {
 
 h2 {
   font-size: 30px;
-  margin-top: 0.5em;
-  margin-bottom: 2em;
+  margin: 1em 0 0;
 
   @media (max-width: 1024px) {
     font-size: 24px;
@@ -101,6 +103,15 @@ p,
 ul,
 ol {
   font-size: 20px;
+}
+
+p {
+  padding: 0;
+  margin: 1em 0 0.5em;
+}
+
+ol li {
+  margin-bottom: 1.5em;
 }
 
 form {
@@ -178,6 +189,7 @@ footer {
   bottom: 0;
   width: 100%;
   margin-top: 1em;
+  color: var(--text-f);
 }
 
 button {
@@ -186,7 +198,7 @@ button {
   height: 50px;
   width: 150px;
   font-size: 20px;
-  color: var(--text-h);
+  color: var(--text-b);
   background-color: var(--border);
   font-family: inherit;
   margin: 1em;
@@ -332,8 +344,8 @@ nav a:hover,
   justify-content: center;
   align-content: center;
   align-items: center;
-  margin-top: 2rem;
-  margin-bottom: 2rem;
+  margin-top: 1rem;
+  margin-bottom: 1rem;
 }
 
 .error {

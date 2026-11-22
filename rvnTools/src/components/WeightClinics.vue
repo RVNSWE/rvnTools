@@ -116,12 +116,12 @@ function reset() {
         <h1>Calculate Progress and Targets</h1>
         <br />
         <p>
-            Estimates an overweight patient's ideal body weight, a reasonable target for the next weight
+            Estimates an overweight patient's ideal body weight, a target for the next weight
             check, and the percentage weight loss per week since last time.
         </p>
         <p>
-            <em><abbr title="Muscle Condition Score">MCS</abbr> isn't currently factored into the calculations, but
-            I'm looking into changing this as I think it's an important consideration, especially for older pets.</em>
+            <em><abbr title="Muscle Condition Score">MCS</abbr> isn't currently factored in, but
+            I might change this later as I think it's important, especially for older pets.</em>
         </p>
         <form>
             <div class="tool-container">
