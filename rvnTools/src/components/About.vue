@@ -9,34 +9,32 @@
 
         <div class="page-text">
             <p>
-                These tools were created because no one became an RVN to do maths. Maths is what computers
+                No one became an RVN to do maths. Maths is what computers
                 were invented for. RVNs are for administering, monitoring and managing veterinary patient
-                healthcare. The calculations that so often obstruct and delay that work are, to steal
+                healthcare. The often long and complex calculations that so often obstruct and delay that
+                work are, to steal
                 words from 16th century mathematician John Napier, a "tedious expense of time" and "subject
                 to many slippery errors" which our patients don't deserve to suffer the consequences of.
-                Manually carrying out long and complex calculations risks potentially dangerous inaccuracies
+                Working them out manually every time risks potentially dangerous inaccuracies
                 and can significantly delay treatment and reduce monitoring, not only for the patient
                 concerned, but for all patients under our care at that time.
             </p>
             <p> 
-                While Napier solved his problem by inventing logarithms so he could do even more maths with
-                even bigger numbers, I opted to eradicate maths by feeding the algorithms we all memorised
-                as students to the computers we all carry in our pockets, so we can finally utilise them for
-                their originally intended purpose.
+                While Napier's solution was to invent logarithms so he could do even more maths with even
+                bigger numbers, I've embarked on a campaign to eradicate maths by putting the algorithms
+                we all memorised as
+                students into the computers everyone carries in their pockets, so we might finally get to
+                utilise them for their originally intended purpose. There are already other veterinary
+                calculators out there, but I usually find they have too many options and ask for too much
+                detail, and often hide behind account registration hoping to offer me saved time in
+                exchange for my personal information like some digital Rumpelstiltskin.
             </p>
             <p>
-                None of this was built by AI; I wrote and tested it all myself. AI can't take responsibility
-                for its actions or their consequences, and has no reason to care about them. I'm not allowed
-                responsibility because I'm not a vet, but I do at least care, so I trust my own code more.
-                It's also a LOT easier to maintain when I know where it all is and what it all does.
-            </p>
-            <p>
-                There are already other veterinary calculators out there, but I usually find they offer too
-                many options and ask for too much detail, and often hide behind account registration hoping
-                to trade saved time for your personal information like some digital Rumpelstiltskin. I'm
-                offering that time for free, because your time is your clients' money, and their money is
-                your patients' health and happiness, and that's the only part of any of this that actually
-                matters.
+                The tools you'll find here are designed to be quick and easy to use, so although they won't
+                be flexible enough for every patient, they should work fine for most. I might offer more
+                complex versions later on, but I think it's more important to be able to offer an acceptable
+                and consistent level of care to all patients irrespective of caseload, not just to keep
+                adding more tools for managing complex edge cases.
             </p>
         </div>
 
@@ -66,22 +64,21 @@
             <p>
                 We've never even been factored into <abbr title="Practice Management System">PMS</abbr>
                 design, just tacked on later as an afterthought. Every workplace digital system we've ever
-                used was designed for someone else and adapted or adopted by us incidentally. Some tech
-                companies have recently started venturing into "patient care software," which finally has
-                the potential to close this cavernous gap in veterinary IT infrastructure, but it's
-                designed and marketed for vets. The primary userbase, the RVNs responsible for
-                administering that patient care, are not involved in its development. At least not in any
-                I've come across.
+                used was designed for someone else and adapted or adopted by us incidentally. There are
+                some tech companies beginning to venture into the untapped niche they're calling patient care
+                software, which finally has the potential to close this ugly gap in veterinary IT
+                infrastructure, but it's designed and marketed for vets. The primary userbase, the RVNs
+                responsible for administering that patient care, are not involved in its development. At
+                least not in any I've come across.
             </p>
             <p>
                 So, as you can no doubt tell, I'm passionate and bitter about veterinary technology in
                 equal measure. Passionate because I can see so much potential for it to improve the
-                quality and efficiency of the healthcare we provide, and bitter because patient care and
-                the professionals providing it should have been fundamentally factored into the design and
+                quality of the healthcare we can provide, and bitter because patient care and
+                the professionals providing it should have been fundamentally integral to the design and
                 development of veterinary IT systems from the very beginning. I find it unforgiveable that
                 they weren't, but instead of sitting here being disappointed at everyone, I'm having a go
-                for myself at building the things I always wished existed when I and my patients needed
-                them.
+                myself at building the things I always wished existed when I and my patients needed them.
             </p>
             <p>
                 <em>Kat Town BSc(Hons) NCert(Surg) RVN MBCS</em>
